@@ -1,12 +1,6 @@
 # Idea to Verified Product
 
-A workflow definition for running an idea from discovery through to a verified, releasable product using the skills in this repo. It is a **planning/execution chain and a set of handoff rules**, not a new runtime, config system, or tool. Every artifact it names already has a home and a skill that produces it.
-
-Companion references:
-- [`docs/WORKFLOWS.md`](../WORKFLOWS.md) — the broader skill map and per-flow cheat sheet.
-- [`docs/AUTOMATIONS.md`](../AUTOMATIONS.md) — host wiring (mods, hooks, MCP, scheduled jobs).
-- [`skills/to-qa/SKILL.md`](../../skills/to-qa/SKILL.md) — the `/to-qa` contract this workflow depends on.
-- Tracker: `.scratch/wayfinder-to-qa/` (map + tickets 01–07).
+A workflow definition for running an idea from discovery through to a verified, releasable product using the skills in this repo. It is a **planning/execution chain and a set of handoff rules**, not a new runtime, config system, or tool. Every artifact it names already has a home in this repo; some (like grill notes) are optional and human/agent-authored rather than skill-produced.
 
 ---
 
@@ -36,7 +30,7 @@ Concrete artifact locations (repo conventions):
 
 | Artifact | Location | Produced by |
 |---|---|---|
-| Grill notes / decided requirements | `docs/grill/<feature-slug>.md` when a grill file is used; otherwise carried in the spec | `/grill-with-docs` or `/grill-me` |
+| Grill notes / decided requirements | `docs/grill/<feature-slug>.md` when a grill file is used; otherwise carried in the spec | Human + Agent 1 (discovery; `/grill-with-docs` or `/grill-me` inform it, but neither creates this file) |
 | Specification | issue tracker (or an agreed spec path, e.g. `.scratch/<feature-slug>/spec.md`) | `/to-spec` |
 | Tickets | issue tracker, or `.scratch/<feature-slug>/issues/<NN>-<slug>.md` | `/to-tickets` |
 | QA artifacts (frozen Stage 1) | `docs/qa/<feature-slug>/` — `qa-strategy.md`, `acceptance-criteria.md`, `qa-checklists.md`, `test-cases.md`, `traceability.md` | `/to-qa generate` |
@@ -142,7 +136,7 @@ Codex is a supported host (`.codex/skills`, `~/.codex/AGENTS.md`, hooks in `~/.c
 
 ### Claude Code (concrete-but-generic)
 
-Claude Code ships `.claude/skills` and slash-skill conventions. Run the same chain and invoke the same slash skills. Claude Code has no MCP servers configured by default on this machine; capabilities come from hooks and `CLAUDE.md`/`RTK.md`. No guessed project settings beyond repo contents.
+Claude Code ships `.claude/skills` and slash-skill conventions. Run the same chain and invoke the same slash skills. Capabilities come from hooks and `CLAUDE.md`/`RTK.md`. No guessed project settings beyond repo contents.
 
 ### Pi Agent (generic, honest)
 

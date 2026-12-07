@@ -23,12 +23,12 @@ disable-model-invocation: true
 
 ```
 /to-qa generate <feature-slug> [--grill <path|none>] [--spec <path>] [--tickets <path|dir>] [--force]
-/to-qa execute  <feature-slug> [--qa-dir <path>] [--force]
+/to-qa execute <feature-slug> [--qa-dir <path>] [--force]
 ```
 
 - `<feature-slug>` is **required** and must match `^[a-z0-9]+(?:-[a-z0-9]+)*$` (kebab-case). It names the QA folder `docs/qa/<feature-slug>/`. Missing/invalid slug => hard error; never guess from filenames/paths.
 - Default paths:
-  - grill: `docs/grill/<feature-slug>.md`
+  - grill file (when used): `docs/grill/<feature-slug>.md`
   - spec: `.scratch/<feature-slug>/spec.md`
   - tickets: `.scratch/<feature-slug>/issues/` (optional; used only when present)
   - qa dir (execute): `docs/qa/<feature-slug>/`
