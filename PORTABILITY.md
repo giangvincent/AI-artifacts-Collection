@@ -81,7 +81,8 @@ skills, 14 Merlin skills, and the codex/commandcode/claude-only skills without e
 `spec-driven-development`, `incremental-implementation`, `deprecation-and-migration`,
 `code-simplification`, `context-engineering`, `doubt-driven-development`, `karpathy-guidelines`,
 `using-agent-skills`, `find-skills`, `grilling`, `pr`, `prototype`, `research`, `wizard`,
-`handoff-writer`, `improve-codebase-architecture`, `retro`, `triage`, `to-spec`, `to-tickets`
+`handoff-writer`, `improve-codebase-architecture`, `retro`, `triage`, `to-spec`, `to-tickets`,
+`verified-agent-loop`, `verify` (verified-agent-loop bundle: orchestrator + Prove-phase skill; invariants P1–P5)
 
 Plus pstack's 27 one-rule `principle-*` skills — each is a single engineering rule in plain
 markdown, safe for anyone: `principle-attack-the-premise`, `principle-boundary-discipline`,

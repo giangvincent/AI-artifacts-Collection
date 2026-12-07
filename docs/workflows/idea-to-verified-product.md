@@ -177,3 +177,11 @@ Prefer `/grill-with-docs` (or `/grill-me`). Mention `/grill-with-ui` only as an 
 - `/to-qa`
 - `/implement-spec`
 - `/code-review-and-quality`
+
+## Related: verified-agent-loop bundle
+
+The verified-agent-loop bundle ([`docs/specs/verified-agent-loop.md`](../specs/verified-agent-loop.md))
+provides a phase-gated "done" contract (invariants P1–P5: Verification-First, User-Centric
+Simulation, Adversarial Grading, Safety Gatekeeping, Deterministic Error Correction) via
+`/verified-agent-loop` and `/verify`. It can be used alongside this workflow for proof/gating;
+it does not replace the Stage 1–8 chain or `/to-qa`.

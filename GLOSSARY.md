@@ -80,3 +80,11 @@ _Avoid_: mirror, sync, backup
 The `@agentmemory/agentmemory` plugin's 12 hooks and 17 skills, installed into an
 agent so it records sessions automatically.
 _Avoid_: hook, plugin
+
+**Verified agent loop bundle**:
+The portable, host-agnostic "done" contract in this repo: spec
+[`docs/specs/verified-agent-loop.md`](./docs/specs/verified-agent-loop.md), orchestrator skill
+`verified-agent-loop` (`/verified-agent-loop`), and standalone skill `verify` (`/verify`),
+implementing five invariants by name — P1 Verification-First, P2 User-Centric Simulation,
+P3 Adversarial Grading, P4 Safety Gatekeeping, P5 Deterministic Error Correction.
+_Avoid_: workflow, pipeline, checklist

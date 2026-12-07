@@ -33,6 +33,19 @@ flows; they get pulled in by a flow or read directly:
 
 ---
 
+## Verified agent loop bundle
+
+A phase-gated "done" contract that sits *beside* the two stacks above rather than
+replacing them: orchestrator [`/verified-agent-loop`](../skills/verified-agent-loop/SKILL.md)
+runs Intake → Gate → Build → Prove → Judge → Done (with a Correct loop-back) over a
+shared, pointer-friendly artifact envelope; standalone [`/verify`](../skills/verify/SKILL.md)
+owns the Prove phase. It implements five invariants by name — **P1 Verification-First**,
+**P2 User-Centric Simulation**, **P3 Adversarial Grading**, **P4 Safety Gatekeeping**,
+**P5 Deterministic Error Correction** — referencing existing skills (`principle-prove-it-works`,
+`show-me-your-work`, `pstack-tdd`, `principle-never-block-on-the-human`) by name without
+copying their rules. Spec: [`docs/specs/verified-agent-loop.md`](./specs/verified-agent-loop.md).
+Use it when "done" must be proven against the real artifact instead of a proxy.
+
 ## Before anything else: two prerequisites
 
 Both stacks assume a repo is configured. Without these, several skills will bail out

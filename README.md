@@ -16,6 +16,12 @@ Portable artifacts gathered from every AI agent installed on this machine, extra
 > [`docs/AUTOMATIONS.md`](./docs/AUTOMATIONS.md) — every mod, hook, MCP server and
 > scheduled job across six hosts, with its purpose, setup steps, live status, and the
 > drift between this archive and the live machine.
+>
+> **Verified agent loop bundle.** Phase-gated "done" contract: orchestrator
+> [`/verified-agent-loop`](./skills/verified-agent-loop/SKILL.md) + standalone Prove skill
+> [`/verify`](./skills/verify/SKILL.md), implementing invariants P1–P5 (Verification-First,
+> User-Centric Simulation, Adversarial Grading, Safety Gatekeeping, Deterministic Error
+> Correction). Spec: [`docs/specs/verified-agent-loop.md`](./docs/specs/verified-agent-loop.md).
 
 
 
@@ -228,6 +234,8 @@ One folder per skill (folder with `SKILL.md`, or whitelisted docs for BMAD modul
 | `using-agent-skills` | .agents (skills), .claude (skills) | — | same content, single copy kept |
 | `vercel-react-best-practices` | .commandcode (skills) | — | same content, single copy kept |
 | `vercel-react-native-skills` | .commandcode (skills) | — | same content, single copy kept |
+| `verified-agent-loop` | this repo | — | verified-agent-loop bundle orchestrator skill (`/verified-agent-loop`); spec `docs/specs/verified-agent-loop.md`; invariants P1–P5 |
+| `verify` | this repo | — | verified-agent-loop bundle standalone Prove-phase skill (`/verify`); spec `docs/specs/verified-agent-loop.md` |
 | `vue-best-practices` | .commandcode (skills) | — | same content, single copy kept |
 | `wait-what` | .agents (skills), .commandcode (skills) | — | same content, single copy kept |
 | `wayfinder` | .agents (skills), .commandcode (skills) | — | same content, single copy kept |
