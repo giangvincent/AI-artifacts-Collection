@@ -1,0 +1,5 @@
+interface:
+  display_name: "To QA"
+  short_description: "Generate and execute requirements-traceable QA artifacts for a feature"
+policy:
+  allow_implicit_invocation: false
