@@ -392,3 +392,73 @@ instructions	RTK.md	dropped-older	.codex (file)	existing copy newer; this varian
 manifests	skills-lock.json	copied	~	
 manifests	micro-agent	copied	~	
 manifests	agents-skill-lock.json	copied	~/.agents	
+skills	architect	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	arena	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	automate-me	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	benchmark-checklist	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	blast-radius	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	bro	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	correct	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	create-formal-verification-skill	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	create-verification-skill	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	figure-it-out	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	how	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	in-your-own-words	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	interrogate	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	ketchup	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	ketchup-video	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	maintain-formal-verification-skill	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	maintain-verification-skill	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	make-bot-ui	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	no-comments	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	poteto-help	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	poteto-mode	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-attack-the-premise	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-boundary-discipline	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-build-the-lever	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-encode-lessons-in-structure	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-exhaust-the-design-space	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-experience-first	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-explain-the-number	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-fix-root-causes	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-foundational-thinking	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-guard-the-context-window	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-laziness-protocol	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-make-operations-idempotent	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-migrate-callers-then-delete-legacy-apis	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-minimize-reader-load	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-model-the-domain	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-never-block-on-the-human	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-outcome-oriented-execution	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-prove-it-works	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-redesign-from-first-principles	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-separate-before-serializing-shared-state	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-sequence-verifiable-units	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-subtract-before-you-add	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-test-behavior-not-implementation	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	principle-type-system-discipline	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	pstack-tdd	copied	.cursor (plugins/pstack)	pstack v0.15.48; renamed from pstack's tdd (collides with existing tdd)
+skills	pstack-teach	copied	.cursor (plugins/pstack)	pstack v0.15.48; renamed from pstack's teach (collides with existing teach)
+skills	recall	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	reflect	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	reframe	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	setup-pstack	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	sharpen	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	show-me-your-work	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	statechart	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	swarm	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	technical-writing	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	typescript-best-practices	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	unslop	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	why	copied	.cursor (plugins/pstack)	pstack v0.15.48
+skills	reproduce-and-fix-issues	copied	.cursor (plugins/pstack/automations)	pstack v0.15.48
+skills	setup-benny	copied	.cursor (plugins/pstack/automations)	pstack v0.15.48
+skills	triage-issue-reports	copied	.cursor (plugins/pstack/automations)	pstack v0.15.48
+plugins	pstack	copied	.cursor (plugins/pstack)	plugin v0.15.48; manifests/docs/agents/assets kept, 62 skills hoisted to skills/
+skills	floorplan	copied	github (haydenschmitty/floorplan)	floorplan v0.11.0; Claude Code + Codex plugin, runs in Command Code
+plugins	floorplan	copied	github (haydenschmitty/floorplan)	plugin v0.11.0, MIT; manifests/docs/tools kept, skill hoisted to skills/
+skills	openui	copied	npx skills (thesysdev/skills)	OpenUI generative UI; 17 reference files
+docs	WORKFLOWS.md	authored	this repo	maps 280 installed skills onto daily work flows
+rules	pstack-models.mdc	authored	this repo	pstack per-role models for Command Code; GOAT models, no effort suffix
+agents	generalPurpose.md	authored	this repo	Command Code shim for pstack's Cursor-style generalPurpose subagent
+agents	poteto-agent.md	adapted	.cursor (plugins/pstack)	pstack delegate agent, ported to Command Code model + effort + path
