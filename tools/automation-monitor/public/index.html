@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Automation Monitor v1</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <h1>Automation Monitor v1</h1>
+  <div class="meta">
+    <span id="envelopePath" class="mono"></span>
+    <span id="lastFetched" class="muted"></span>
+  </div>
+</header>
+
+<main id="app">
+  <section id="errors" class="card errors" style="display:none;"></section>
+  <section id="warnings" class="card warnings" style="display:none;"></section>
+
+  <section class="card">
+    <h2>R1 — Current phase</h2>
+    <div id="r1" class="r1"></div>
+  </section>
+
+  <section class="card">
+    <h2>R2 — Phase progress</h2>
+    <div id="r2" class="phases"></div>
+  </section>
+
+  <section class="card">
+    <h2>R3 — Artifact bundle</h2>
+    <div id="r3"></div>
+  </section>
+
+  <section class="card">
+    <h2>R4 — Proof-of-work summary</h2>
+    <div id="r4"></div>
+  </section>
+
+  <section class="card">
+    <h2>R5 — Self-improvement notices</h2>
+    <div id="r5"></div>
+  </section>
+
+  <section class="card">
+    <h2>R6 — Guidance docs</h2>
+    <div id="r6"></div>
+  </section>
+
+  <section class="card">
+    <h2>R7 — What has been done</h2>
+    <div id="r7"></div>
+  </section>
+
+  <section class="card">
+    <h2>Raw Markdown body</h2>
+    <details id="bodyDetails">
+      <summary>Toggle raw body</summary>
+      <pre id="body" class="body"></pre>
+    </details>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

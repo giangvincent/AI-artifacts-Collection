@@ -18,7 +18,7 @@ Portable artifacts gathered from every AI agent installed on this machine, extra
 > drift between this archive and the live machine.
 >
 > **Verified agent loop bundle.** Phase-gated "done" contract: orchestrator
-> [`/verified-agent-loop`](./skills/verified-agent-loop/SKILL.md) + standalone Prove skill
+> [`/agent-loop`](./skills/agent-loop/SKILL.md) + standalone Prove skill
 > [`/verify`](./skills/verify/SKILL.md), implementing invariants P1–P5 (Verification-First,
 > User-Centric Simulation, Adversarial Grading, Safety Gatekeeping, Deterministic Error
 > Correction). Spec: [`docs/specs/verified-agent-loop.md`](./docs/specs/verified-agent-loop.md).
@@ -26,9 +26,9 @@ Portable artifacts gathered from every AI agent installed on this machine, extra
 > **Automation loop bundle (verified agent loop automation).** Machine-readable
 > envelope + phase runner over the verified-agent-loop bundle: refined phase loop
 > (plan → build → test → merge → review → self-improvement → plan), merge phase
-> gated by P4 (opt-in auto-merge), self-improvement producing revised-plan proposals.
+> gated by P4 (merge-ready only; never auto-merge, never push a merge), self-improvement producing revised-plan proposals.
 > Spec: [`docs/specs/automation-loop.md`](./docs/specs/automation-loop.md). Orchestrator:
-> [`/verified-agent-loop`](./skills/verified-agent-loop/SKILL.md); Prove:
+> [`/agent-loop`](./skills/agent-loop/SKILL.md); Prove:
 > [`/verify`](./skills/verify/SKILL.md).
 
 
@@ -38,6 +38,7 @@ One folder per skill (folder with `SKILL.md`, or whitelisted docs for BMAD modul
 | Artifact | Source agent(s) | Kept from | Notes |
 |---|---|---|---|
 | `add-community-extension` | .agents (skills), .claude (skills), .continue (skills), .kiro (skills), .augment (skills), .codebuddy (skills), .factory (skills), .kilocode (skills), .trae (skills), .roo (skills), .qoder (skills) | — | same content, single copy kept |
+| `agent-loop` | this repo | — | agent-loop orchestrator skill (`/agent-loop`); spec `docs/specs/verified-agent-loop.md`; invariants P1–P5 |
 | `api-and-interface-design` | .agents (skills), .claude (skills) | — | same content, single copy kept |
 | `architect` | .cursor (plugins/pstack) | — | pstack v0.15.48 |
 | `arena` | .cursor (plugins/pstack) | — | pstack v0.15.48 |
@@ -242,8 +243,7 @@ One folder per skill (folder with `SKILL.md`, or whitelisted docs for BMAD modul
 | `using-agent-skills` | .agents (skills), .claude (skills) | — | same content, single copy kept |
 | `vercel-react-best-practices` | .commandcode (skills) | — | same content, single copy kept |
 | `vercel-react-native-skills` | .commandcode (skills) | — | same content, single copy kept |
-| `verified-agent-loop` | this repo | — | verified-agent-loop bundle orchestrator skill (`/verified-agent-loop`); spec `docs/specs/verified-agent-loop.md`; invariants P1–P5 |
-| `verify` | this repo | — | verified-agent-loop bundle standalone Prove-phase skill (`/verify`); spec `docs/specs/verified-agent-loop.md` |
+| `verify` | this repo | — | agent-loop bundle standalone Prove-phase skill (`/verify`); spec `docs/specs/verified-agent-loop.md` |
 | `vue-best-practices` | .commandcode (skills) | — | same content, single copy kept |
 | `wait-what` | .agents (skills), .commandcode (skills) | — | same content, single copy kept |
 | `wayfinder` | .agents (skills), .commandcode (skills) | — | same content, single copy kept |

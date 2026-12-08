@@ -10,7 +10,7 @@ Agent work in this repo (and across hosts) is often declared "done" on proxies: 
 
 ## 2. Solution
 
-Deliver a portable verified-agent-loop bundle: one spec doc, one orchestrator skill (`verified-agent-loop`), and one standalone `verify` skill, implementing five fixed invariants — Verification-First (P1), User-Centric Simulation (P2), Adversarial Grading (P3), Safety Gatekeeping (P4), Deterministic Error Correction (P5). The bundle is Markdown/pointer records only, portable across Command Code, Codex, and Claude, referencing existing skills by name without copying their rules.
+Deliver a portable verified-agent-loop bundle: one spec doc, one orchestrator skill (`agent-loop`), and one standalone `verify` skill, implementing five fixed invariants — Verification-First (P1), User-Centric Simulation (P2), Adversarial Grading (P3), Safety Gatekeeping (P4), Deterministic Error Correction (P5). The bundle is Markdown/pointer records only, portable across Command Code, Codex, and Claude, referencing existing skills by name without copying their rules.
 
 ## 3. User Stories
 
@@ -39,10 +39,10 @@ Deliver a portable verified-agent-loop bundle: one spec doc, one orchestrator sk
 
 ### 4.1 Package and invocation
 
-- Orchestrator skill `verified-agent-loop`, invoked as `/verified-agent-loop`.
+- Orchestrator skill `agent-loop`, invoked as `/agent-loop`.
 - Standalone action skill `verify`, invoked as `/verify`.
 - Spec doc at `docs/specs/verified-agent-loop.md`.
-- Skills at `skills/verified-agent-loop/SKILL.md` and `skills/verify/SKILL.md`.
+- Skills at `skills/agent-loop/SKILL.md` and `skills/verify/SKILL.md`.
 
 ### 4.2 Shared artifact envelope
 
@@ -62,7 +62,7 @@ Phase-specific schemas (proof record, feature map, judge verdict, gate card, cor
 
 Intake → Gate → Build → Prove → Judge → Done, with Correct as a conditional loop:
 
-- **Intake** → emits the shared envelope.
+- **Intake** → emits the shared envelope. (Automation layer adds a hard gate before Build: interactive interview → draft run artifact at `docs/automation/runs/<slug>.md` → recorded human approval; see `docs/specs/automation-loop.md` and `skills/agent-loop/SKILL.md` "Hard gate (must hold before build/test)".)
 - **Gate** (P4, cross-cutting before any risky action) → classifies reversible/one-way-door; emits a gate card; blocks on approval when one-way-door. May recur before any risky action.
 - **Build** → emits candidate change + diff/commit-range pointer + updated changed-surface pointer.
 - **Prove** (P1+P2, owned by `/verify`) → emits scoped feature map + end-user walkthrough evidence + proof record. No "done" claim without a proof record. Handoff to Judge is the proof bundle.
@@ -175,14 +175,14 @@ Done impact: Done requires that any correction has a correction record with a gu
 
 ### 4.11 Skill boundaries
 
-- `verified-agent-loop` is a model-invoked orchestrator: owns the phase loop, envelope, and artifact bundle pointers; references P1–P5 and existing skills by name.
+- `agent-loop` is a model-invoked orchestrator: owns the phase loop, envelope, and artifact bundle pointers; references P1–P5 and existing skills by name.
 - `verify` is a standalone action skill with `disable-model-invocation: true`: owns the Prove phase and proof record; references P1–P2 and existing skills by name.
 - Neither copies rule text from referenced skills; each adds one `Relationship` line per reference.
 
 ### 4.12 Repo touchpoints
 
 - Spec: `docs/specs/verified-agent-loop.md`.
-- Skills: `skills/verified-agent-loop/SKILL.md`, `skills/verify/SKILL.md`.
+- Skills: `skills/agent-loop/SKILL.md`, `skills/verify/SKILL.md`.
 - README, PORTABILITY, WORKFLOWS, GLOSSARY, and docs updated to reference the bundle and its invariants by name.
 - Non-normative adapter notes (Command Code/Codex/Claude hook points) deferred until core contract is stable.
 

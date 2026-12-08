@@ -1,6 +1,6 @@
 # Automation Loop: phase runner + machine-readable envelope over verified-agent-loop
 
-A portable, host-agnostic automation layer that refines the verified-agent-loop bundle (spec `docs/specs/verified-agent-loop.md`; orchestrator skill `verified-agent-loop`; skill `verify`) by reference. It adds a machine-readable envelope, a phase runner that drives the refined phase loop (plan → build → test → merge → review → self-improvement → plan), a merge phase gated by P4 with opt-in auto-merge, and a self-improvement phase that produces revised-plan proposals for human approval. Existing skills and invariants are referenced by name; their rules are not copied. Portable core policy; host-specific runtime, scheduling, skill invocation, merge execution, and envelope storage are adapters.
+A portable, host-agnostic automation layer that refines the verified-agent-loop bundle (spec `docs/specs/verified-agent-loop.md`; orchestrator skill `agent-loop`; skill `verify`) by reference. It adds a machine-readable envelope, a phase runner that drives the refined phase loop (plan → build → test → merge → review → self-improvement → plan), a merge phase gated by P4 producing merge-ready state only (never auto-merge, never push merge), and a self-improvement phase that produces revised-plan proposals for human approval. Existing skills and invariants are referenced by name; their rules are not copied. Portable core policy; host-specific runtime, scheduling, skill invocation, merge execution, and envelope storage are adapters.
 
 ---
 
@@ -10,7 +10,7 @@ The verified-agent-loop bundle defines a portable "done" contract (phases Intake
 
 ## 2. Solution
 
-Deliver a portable automation-loop bundle that refines verified-agent-loop by reference: (1) a machine-readable envelope (Markdown + YAML frontmatter, versioned, optimistic concurrency) coexisting with the human-readable body; (2) a phase runner (extending the verified-agent-loop orchestrator skill) that drives the refined phase loop plan → build → test → merge → review → self-improvement → plan, with Gate cross-cutting before any risky action; (3) a merge phase gated by P4 with opt-in auto-merge and revert-commit rollback; (4) a self-improvement phase that analyzes findings and produces a revised-plan proposal for human approval, applying via a new envelope version. Portable core policy; host-specific adapters (hooks/mods) for runtime hard-block, scheduling, skill invocation, merge execution, and envelope storage. Existing skills and invariants referenced by name only.
+Deliver a portable automation-loop bundle that refines verified-agent-loop by reference: (1) a machine-readable envelope (Markdown + YAML frontmatter, versioned, optimistic concurrency) coexisting with the human-readable body; (2) a phase runner (extending the agent-loop orchestrator skill) that drives the refined phase loop plan → build → test → merge → review → self-improvement → plan, with Gate cross-cutting before any risky action; (3) a merge phase gated by P4 that produces merge-ready state only (never auto-merges, never pushes a merge; ends at "ready to merge / PR guidance") with revert-commit rollback; (4) a self-improvement phase that analyzes findings and produces a revised-plan proposal for human approval, applying via a new envelope version. Portable core policy; host-specific adapters (hooks/mods) for runtime hard-block, scheduling, skill invocation, merge execution, and envelope storage. Existing skills and invariants referenced by name only.
 
 ## 3. User Stories
 
@@ -21,7 +21,7 @@ Deliver a portable automation-loop bundle that refines verified-agent-loop by re
 5. As an operator, I want the runner to resume from the current phase, so that interrupted loops continue where they stopped.
 6. As a builder, I want a distinct merge phase, so that merging is an explicit, gated step rather than implicit in Done.
 7. As an operator, I want merge to be a one-way door by default, so that irreversible merges require approval.
-8. As an operator, I want opt-in auto-merge when checks pass and approval is granted, so that safe merges can proceed without manual git commands.
+8. As an operator, I want an opt-in auto-merge flag documented at the host-adapter level (default off), so that a host adapter may perform the merge only when checks pass and approval is granted; this session-driven flow still ends at merge-ready / PR guidance and never merges.
 9. As an operator, I want revert-commit rollback recorded on the merge gate card, so that a bad merge can be undone.
 10. As a reviewer, I want review (adversarial judge) to run after merge, so that merged work is still graded.
 11. As a builder, I want failures to auto-run self-improvement (Correct) and loop back, so that corrections happen without manual re-invocation.
@@ -44,7 +44,7 @@ Deliver a portable automation-loop bundle that refines verified-agent-loop by re
 ### 4.1 Package and invocation
 
 - Spec doc at `docs/specs/automation-loop.md` (refines `docs/specs/verified-agent-loop.md` by reference; does not replace it).
-- The phase runner extends the existing orchestrator skill `verified-agent-loop` (`/verified-agent-loop`); no second orchestrator skill is created. The skill gains the refined phases (merge, self-improvement) and the machine-readable envelope.
+- The phase runner extends the existing orchestrator skill `agent-loop` (`/agent-loop`); no second orchestrator skill is created. The skill gains the refined phases (merge, self-improvement) and the machine-readable envelope.
 - Standalone skill `verify` (`/verify`) continues to own the Prove phase (P1+P2).
 - New artifact types: machine-readable envelope (frontmatter), merge gate card, revised-plan proposal (pointed from the envelope).
 
@@ -77,6 +77,7 @@ gate_status:
   reason: <string|null>             # required when blocked
 ```
 
+- `branch` (required string) is defined by `docs/automation/runs/README.md` §3.2 (Monitor v1 additions); the envelope records the chosen branch there. This spec references that convention and does not redefine it.
 - Concurrency: versioned read-modify-write (optimistic concurrency). An update re-reads, increments `version`, and fails/retries if the version changed. No host provides locking (research ticket 22 confirmed), so the envelope carries its own protocol.
 - Validation: convention + optional validator. The schema is defined in the spec; an optional small validator may be provided but is not a hard dependency. Portable first.
 - Pointer-friendly: paths/SHAs, no pasted blobs. `current_phase` uses the refined phase names (plan, build, test, merge, review, self-improvement, done).
@@ -85,11 +86,11 @@ gate_status:
 
 The refined phases map 1:1 onto the verified-agent-loop phase loop, keeping all verified-agent-loop phases (none dropped) and adding/expanding two:
 
-- **plan** = Intake (emits the envelope; no single invariant owner).
+- **plan** = Intake (emits the envelope; no single invariant owner). Hard gate: interview → draft run artifact → recorded human approval must complete before `build`/`test` (see `skills/agent-loop/SKILL.md`).
 - **Gate** stays cross-cutting before any risky action, including merge (P4).
 - **build** = Build (emits candidate change + diff/commit-range pointer + updated changed-surface pointer).
 - **test** = Prove (P1 Verification-First + P2 User-Centric Simulation, owned by `/verify`).
-- **merge** = NEW phase between test and review, owned by P4 (gate card + approval; auto-merge opt-in when checks pass).
+- **merge** = NEW phase between test and review, owned by P4 (gate card + approval; produces merge-ready state only — never auto-merges, never pushes a merge; ends at "ready to merge / PR guidance").
 - **review** = Judge (P3 Adversarial Grading).
 - **self-improvement** = Correct (P5) expanded: correction records + deterministic check/structural guard, plus a revised-plan proposal for human approval that feeds the next plan.
 - **→ plan** = loop-back from self-improvement (instead of Correct returning only to Prove/Build).
@@ -99,13 +100,16 @@ Invariant ownership is preserved from verified-agent-loop: P1+P2 own test/Prove,
 
 ### 4.4 Phase runner interface
 
-The runner extends the verified-agent-loop orchestrator skill (no second skill). It drives the refined phase loop over the machine-readable envelope:
+The runner extends the agent-loop orchestrator skill (no second skill). It drives the refined phase loop over the machine-readable envelope:
 
 - Entry: read envelope frontmatter (`current_phase`, `blocked`, `version`); resume from `current_phase`.
-- Phase order: plan(Intake) → Gate(cross-cutting, before any risky action) → build(Build) → test(Prove via `/verify`) → merge(P4 gate) → review(Judge, isolated subagent on artifact bundle only) → on pass: Done; on fail: self-improvement(Correct) → loop back to test (or build if code changed).
+- Phase order: plan(Intake) → [hard gate approval] → [branch policy] → Gate(cross-cutting, before any risky action) → build(Build) → test(Prove via `/verify`) → merge(P4 gate) → review(Judge, isolated subagent on artifact bundle only) → on pass: Done; on fail: self-improvement(Correct) → loop back to test (or build if code changed).
+- Hard gate (pre-build/test): before advancing past `plan`, complete an interactive interview, commit a draft plan/spec + envelope at `docs/automation/runs/<slug>.md`, and record explicit human approval in the run (minimum record: `Approved by human: <operator> — <ISO-8601> — "<statement>"`). The runner refuses to enter `build`/`test` or start implementation work without it; see `skills/agent-loop/SKILL.md` "Hard gate (must hold before build/test)".
+- Branch policy (after plan approval, before build): if on the default/non-feature branch (default `main`), create+checkout `agent-loop/<slug>-<YYYYMMDD-HHMM>` from that base; if on a feature branch, confirm with the operator before continuing; record the chosen branch in the envelope `branch` field (per `docs/automation/runs/README.md` §3.2). See `skills/agent-loop/SKILL.md` "Branch policy (after plan approval, before build)".
 - Gate (P4): classify reversible vs one-way-door before any risky action (incl. merge); emit gate card; block on approval for one-way doors; may recur.
 - test: invoke `/verify` (owns Prove); returns pass/fail/blocked.
-- merge: runner does NOT auto-merge; emits gate card, blocks on approval (one-way door). Auto-merge is opt-in at the host-adapter level only when checks pass + approved (host executes git merge/PR).
+- Deterministic checks: during test/correction cycles, discover and run repo-appropriate deterministic checks (package scripts, CI hints) when available; reference P5 and pstack-tdd by name; do not claim pass without them.
+- merge: runner does NOT auto-merge and does NOT push a merge; emits gate card, blocks on approval (one-way door), and reaches merge-ready state only, ending at "ready to merge / PR guidance" (manual merge). Auto-merge opt-in is documented at the host-adapter level but is not executed by this session-driven flow; the runner never executes merge. See §4.6.
 - review: invoke isolated judge subagent on artifact bundle (goal, acceptance criteria, diff, proof record, feature map); hard-exclude builder rationale; verdict pass/fail with blocker/major/minor.
 - Failure handling: auto-run Correct → test/build, bounded to 3 retries (matching host Stop-hook cap), then hand off to human with correction record.
 - Envelope updates: increment `version` on each write (optimistic concurrency, 4.2); on version conflict, re-read and retry.
@@ -130,10 +134,12 @@ Host-specific (adapters): runtime hard-block (exit 2 / deny / ask), scheduling a
   - Blast radius: changed files + target branch.
   - Rollback/undo: revert commit (git revert of the merge commit; record the revert SHA in the card post-merge).
   - Approval state: `pending` / `approved` / `rejected`.
-- Auto-merge opt-in: config flag (e.g. `auto_merge: true`), default off (gated). Host adapter executes the merge only when: flag on AND Prove (test) passes AND approval granted. No host supports unattended merge (research ticket 22), so even with opt-in the host adapter performs the git/PR merge and records the result; the runner itself never executes merge.
-- Auto-merge condition note: merge occurs before review in the phase order (test → merge → review), so "checks pass" at merge time = Prove pass + no pending gate + approval. Review (Judge) runs post-merge and may still fail, triggering self-improvement (Correct) loop-back.
+- End state: the merge phase reaches **merge-ready** only — checks/proofs/gates satisfied per the rules — and emits "ready to merge / PR guidance". The loop **never auto-merges and never pushes a merge**; it does not execute the merge. The human operator performs the merge manually (or via their own PR workflow) using the guidance.
+- Approval here means the human handles the merge manually: an `approved` gate card authorizes the operator to merge; it does not cause the runner or host to merge. On `rejected`, the merge phase stays blocked and the loop hands off to human.
+- Auto-merge opt-in (documented, not executed by this flow): a config flag (e.g. `auto_merge: true`), default off, is a host-adapter-level concept. Even where a host adapter supports it, this session-driven flow does not invoke merge execution; the runner itself never executes merge and never pushes. The opt-in flag is recorded for host/adapter reference only.
+- "Checks pass" at merge time = Prove (test) pass + no pending one-way-door gate + approval recorded. Merge occurs before review in the phase order (test → merge → review), so review (Judge) runs after the merge phase and may still fail, triggering self-improvement (Correct) loop-back. On a clean pass the run ends at merge-ready + "ready to merge / PR guidance".
 - Rollback: revert commit (portable across hosts). Force-push/branch-reset is itself a one-way door and is not the default.
-- Runner interaction: runner emits the gate card and blocks on approval; it never executes merge. On approval (+ opt-in), the host adapter performs the merge and updates the gate card (approval state → approved, rollback revert SHA recorded). On rejection, the merge phase stays blocked and the loop hands off to human.
+- Runner interaction: runner emits the gate card and blocks on approval; it never executes merge and never pushes. On approval, the gate card moves to `approved` and the run is marked merge-ready with "ready to merge / PR guidance"; the operator performs the merge. On rejection, the merge phase stays blocked and the loop hands off to human.
 - Storage: gate card is a file pointed from the envelope's `artifact_bundle.gate_cards` (one per merge attempt).
 
 ### 4.7 Self-improvement phase
@@ -144,6 +150,7 @@ Host-specific (adapters): runtime hard-block (exit 2 / deny / ask), scheduling a
 - Apply on approval: the runner creates a new envelope version (version++) with goal/acceptance_criteria/scope/changed_surface updated from the approved proposal, archives the prior plan (pointer retained), and sets `current_phase = plan`.
 - Trigger: self-improvement produces a revised-plan proposal when there are findings (blocker/major/minor) or correction records. On a clean pass (no findings, no corrections), no proposal is produced (optionally an empty "no changes" record).
 - Interaction with envelope: adds `revised_plan: <path|null>` to `artifact_bundle`. The proposal is a separate file, not an in-place envelope edit, until approved.
+- Deterministic checks: during test/correction cycles, discover and run repo-appropriate deterministic checks (package scripts, CI hints) when available; reference P5 and pstack-tdd by name; do not claim pass without them.
 - Interaction with runner: self-improvement is the Correct phase expanded; on failure it auto-runs (bounded to 3 retries) and may emit a revised-plan proposal; on the final handoff (or on pass-with-minor-findings), the proposal is left for human approval without blocking Done.
 
 ### 4.8 Host extension points (research findings, non-normative)
@@ -162,24 +169,24 @@ Grounded in research ticket 22 (findings on branch `research/host-extension-poin
 
 ### 4.9 Composition and boundaries
 
-- Every new skill references existing skills (`verified-agent-loop`, `verify`, `principle-prove-it-works`, `show-me-your-work`, `pstack-tdd`, `principle-never-block-on-the-human`) by name with one `Relationship` line; no rule text is copied.
+- Every new skill references existing skills (`agent-loop`, `verify`, `principle-prove-it-works`, `show-me-your-work`, `pstack-tdd`, `principle-never-block-on-the-human`) by name with one `Relationship` line; no rule text is copied.
 - P1–P5 own only their schemas/glue; this bundle owns the automation layer (envelope, runner, merge, self-improvement) and references P1–P5 by name.
 - Portable policy vs host hard-block adapters boundary: adapters are out of scope of the core contract (host-specific), mirroring verified-agent-loop P4.
 
 ### 4.10 Repo touchpoints
 
 - Spec at `docs/specs/automation-loop.md`.
-- Skills: update `skills/verified-agent-loop/SKILL.md` (refined phases, envelope, runner); `skills/verify/SKILL.md` unchanged (owns Prove).
+- Skills: update `skills/agent-loop/SKILL.md` (refined phases, envelope, runner); `skills/verify/SKILL.md` unchanged (owns Prove).
 - README, PORTABILITY, WORKFLOWS, GLOSSARY, and docs updated to reference the bundle and its invariants by name.
 - Non-normative adapter notes (Command Code/Codex/Claude hook points) deferred until core contract is stable.
 
 ### 4.11 Design-done criteria
 
-All contracts above locked (envelope schema + concurrency + validation, phase loop mapping, runner interface + adapter boundary, merge gate card + auto-merge + rollback, self-improvement proposal + approval + apply), orchestrator composition locked, spec/envelope paths defined, no open wayfinder tickets. Implementation proceeds with no unresolved design choices (handoff `/to-spec` → `/to-tickets` → `/implement`).
+All contracts above locked (envelope schema + concurrency + validation, phase loop mapping, runner interface + adapter boundary, merge gate card + merge-ready/no-auto-merge + rollback, self-improvement proposal + approval + apply), orchestrator composition locked, spec/envelope paths defined, no open wayfinder tickets. Implementation proceeds with no unresolved design choices (handoff `/to-spec` → `/to-tickets` → `/implement`).
 
 ## 5. Testing Decisions
 
-- Test external behavior, not implementation details: a good test asserts the envelope schema (required fields, types, version increment on update, conflict detection on stale version), the runner's phase transitions (resumes from `current_phase`, runs phases in order, blocks on one-way doors, bounded retry then handoff), the merge gate card (approval states, auto-merge gating), and the self-improvement proposal (triggers on findings/corrections, approval required, new envelope version on apply).
+- Test external behavior, not implementation details: a good test asserts the envelope schema (required fields, types, version increment on update, conflict detection on stale version), the runner's phase transitions (resumes from `current_phase`, runs phases in order, blocks on one-way doors, bounded retry then handoff), the merge gate card (approval states, merge-ready gating), and the self-improvement proposal (triggers on findings/corrections, approval required, new envelope version on apply).
 - Modules to test: envelope frontmatter schema validation (optional validator), runner phase-transition logic, merge gate-card state machine, self-improvement trigger/apply logic.
 - Prior art: verified-agent-loop bundle tests (file/contract checks in `.audit/verified-agent-loop.tsv` and `.scratch/`); `to-qa` skill deterministic checks (`FAILS=0` pattern); principle skills referenced by name for proof standard.
 - Seams: a single seam at the machine-readable envelope frontmatter (schema validation + versioned read-modify-write). Host adapters, skills, and invariants are tested by their hosts and by reference; adding per-host seams would multiply the seam count. The ideal number is one.
