@@ -375,8 +375,16 @@ function buildEnvelopeData(envelopePath) {
   r3rows.push(pointerEntries[1]); // proof
   r3rows.push(pointerEntries[2]); // feature_map
   r3rows.push(pointerEntries[3]); // judge
-  for (const gc of gateCardRows) r3rows.push({ key: gc.key, label: gc.label, raw: gc.raw, resolved: gc.resolved, isArrayItem: true });
-  for (const cr of correctionRows) r3rows.push({ key: cr.key, label: cr.label, raw: cr.raw, resolved: cr.resolved, isArrayItem: true });
+  if (gateCardRows.length === 0) {
+    r3rows.push({ key: 'gate_cards', label: 'Gate cards', raw: null, resolved: resolvePointer(null, repoRoot), isArrayItem: false });
+  } else {
+    for (const gc of gateCardRows) r3rows.push({ key: gc.key, label: gc.label, raw: gc.raw, resolved: gc.resolved, isArrayItem: true, index: gc.index });
+  }
+  if (correctionRows.length === 0) {
+    r3rows.push({ key: 'correction_records', label: 'Correction records', raw: null, resolved: resolvePointer(null, repoRoot), isArrayItem: false });
+  } else {
+    for (const cr of correctionRows) r3rows.push({ key: cr.key, label: cr.label, raw: cr.raw, resolved: cr.resolved, isArrayItem: true, index: cr.index });
+  }
   r3rows.push(pointerEntries[4]); // revised_plan
 
   // R4 proof-of-work
