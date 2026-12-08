@@ -7,6 +7,12 @@
 > what survives a fresh machine.
 >
 > **What do the words mean?** See [`GLOSSARY.md`](../GLOSSARY.md).
+>
+> **Automation loop bundle (non-runtime).** Portable skill/spec layer over the
+> verified-agent-loop bundle — machine-readable envelope, phase runner, merge phase,
+> self-improvement. Spec [`docs/specs/automation-loop.md`](./specs/automation-loop.md);
+> workflows [`docs/WORKFLOWS.md`](./WORKFLOWS.md). Not inventoried here: it is not a
+> runtime automation.
 
 This document covers the **runtime layer**: the things that execute on their own —
 mods, hooks, MCP servers, scheduled jobs. Skills, rules, instruction files and

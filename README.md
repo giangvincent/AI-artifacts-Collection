@@ -22,6 +22,14 @@ Portable artifacts gathered from every AI agent installed on this machine, extra
 > [`/verify`](./skills/verify/SKILL.md), implementing invariants P1–P5 (Verification-First,
 > User-Centric Simulation, Adversarial Grading, Safety Gatekeeping, Deterministic Error
 > Correction). Spec: [`docs/specs/verified-agent-loop.md`](./docs/specs/verified-agent-loop.md).
+>
+> **Automation loop bundle (verified agent loop automation).** Machine-readable
+> envelope + phase runner over the verified-agent-loop bundle: refined phase loop
+> (plan → build → test → merge → review → self-improvement → plan), merge phase
+> gated by P4 (opt-in auto-merge), self-improvement producing revised-plan proposals.
+> Spec: [`docs/specs/automation-loop.md`](./docs/specs/automation-loop.md). Orchestrator:
+> [`/verified-agent-loop`](./skills/verified-agent-loop/SKILL.md); Prove:
+> [`/verify`](./skills/verify/SKILL.md).
 
 
 
