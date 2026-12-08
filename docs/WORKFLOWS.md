@@ -46,6 +46,20 @@ owns the Prove phase. It implements five invariants by name — **P1 Verificatio
 copying their rules. Spec: [`docs/specs/verified-agent-loop.md`](./specs/verified-agent-loop.md).
 Use it when "done" must be proven against the real artifact instead of a proxy.
 
+## Automation loop bundle
+
+A refinement of the verified agent loop bundle above, by reference (no rules
+copied): orchestrator [`/verified-agent-loop`](../skills/verified-agent-loop/SKILL.md)
+gains a machine-readable envelope (Markdown + YAML frontmatter, versioned,
+optimistic concurrency) and a phase runner over the refined phase loop (plan →
+build → test → merge → review → self-improvement → plan).
+[`/verify`](../skills/verify/SKILL.md) still owns the Prove phase. Adds a merge
+phase gated by P4 (opt-in auto-merge, revert-commit rollback) and a
+self-improvement phase that produces revised-plan proposals for human approval.
+Invariants P1–P5 retained by name. Spec:
+[`docs/specs/automation-loop.md`](./specs/automation-loop.md). Use it when the loop
+must run unattended or resume from a machine-readable envelope.
+
 ## Before anything else: two prerequisites
 
 Both stacks assume a repo is configured. Without these, several skills will bail out
