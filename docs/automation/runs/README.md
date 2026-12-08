@@ -9,9 +9,8 @@ Related specs (by reference, rules not copied):
 - `docs/specs/automation-loop.md` — machine-readable envelope schema and refined
   phase loop.
 - `docs/specs/verified-agent-loop.md` — base envelope and invariants P1–P5.
-- `skills/agent-loop/SKILL.md` — orchestrator skill (directory named `agent-loop`;
-  skill name `verified-agent-loop`; rename pending in some hosts — path above is
-  canonical for v1).
+- `skills/agent-loop/SKILL.md` — orchestrator skill (skill name `agent-loop`,
+  invoked as `/agent-loop`; directory `skills/agent-loop`).
 
 ---
 
@@ -260,12 +259,11 @@ monitor shows them as-is (producers should prefer pointers).
 - Default set (v1):
   1. `docs/specs/automation-loop.md`
   2. `docs/specs/verified-agent-loop.md`
-  3. `skills/agent-loop/SKILL.md`
+  3. `skills/agent-loop/SKILL.md` (or `skills/verified-agent-loop/SKILL.md` until renamed)
 - Render as a list of links; resolve each (§5) and badge exists/missing. A
   missing default is a warning (the spec/skill may have moved) but not fatal.
-- Note on rename: the skill directory is `skills/agent-loop/` while the skill
-  name is `verified-agent-loop`. If/when the directory is renamed, update the
-  default path here and in any monitor default list.
+- Note: the skill directory is `skills/agent-loop/` and the skill name is
+  `agent-loop` (invoked as `/agent-loop`).
 
 ### R7 — "What have done" timeline / log
 
