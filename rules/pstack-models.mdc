@@ -1,0 +1,28 @@
+---
+description: pstack per-role model choices (overrides skill defaults)
+alwaysApply: true
+---
+# pstack model configuration for Command Code. One line per role. Delete a line to fall back to the skill default.
+# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit the Task `model` and spawn `generalPurpose`).
+#
+# Command Code note: these are Command Code model ids, NOT Cursor slugs. There is no effort suffix here
+# (Cursor writes `claude-opus-5-5-xhigh-fast`; Command Code splits model and effort). Reasoning effort for
+# subagents is set on the agent file instead: `reasoningEffort` in ~/.commandcode/agents/poteto-agent.md.
+#
+# Do NOT run /setup-pstack. It rewrites this file with Cursor-format slugs (effort baked into the id),
+# which Command Code rejects. Edit this file by hand instead.
+#
+# Install to: ~/.cursor/rules/pstack-models.mdc  (the path pstack skills read)
+# Also needs: ~/.commandcode/agents/poteto-agent.md  with `reasoningEffort` and no `model:` line.
+#
+# defaults: 3
+# budget: large (xhigh)
+feature, refactoring: z-ai/glm-5.3-flash
+bug-fix: z-ai/glm-5.3-flash
+perf-issue: z-ai/glm-5.3-flash
+hillclimb: z-ai/glm-5.3-flash
+judgment and prose: minimax/minimax-m3.1-flash
+arena runners: z-ai/glm-5.3-flash, minimax/minimax-m3.1-flash, deepseek/deepseek-v4.1-flash
+arena cross-judge pool: z-ai/glm-5.3-flash, minimax/minimax-m3.1-flash, deepseek/deepseek-v4.1-flash
+swarm workers: xiaomi/mimo-v2.6-flash
+interrogate reviewers: z-ai/glm-5.3-flash, minimax/minimax-m3.1-flash, deepseek/deepseek-v4.1-flash

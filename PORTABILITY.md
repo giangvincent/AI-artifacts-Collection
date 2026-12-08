@@ -1,7 +1,7 @@
 # Portability & Team-Shareability Report
 
 Content-level rescan of every artifact in this repo (not just names): grepped for machine-bound
-markers (`/Users/<username>`, `localhost`), verified `SKILL.md` frontmatter on all 145 skill
+markers (`/Users/<username>`, `localhost`), verified `SKILL.md` frontmatter on all 215 skill
 folders, and inspected every MCP server command, hook, rule, mod, and automation.
 Machine-compiled `__pycache__` files were removed from `teach-arch` and `ui-ux-pro-max` during this pass.
 
@@ -25,7 +25,7 @@ This covers the whole `SKILL.md` set **except** the ⚠️/❌ entries below —
 hub (tdd, code-review, grilling, spec-driven-development, design pack, ...), the 19 cursor-specific
 skills, 14 Merlin skills, and the codex/commandcode/claude-only skills without external deps.
 
-### ⚠️ Tier 2 — Portable, needs a companion tool installed (9 skills)
+### ⚠️ Tier 2 — Portable, needs a companion tool installed (9 skills + the pstack pack)
 
 | Skill | Needs on new machine |
 |---|---|
@@ -34,6 +34,9 @@ skills, 14 Merlin skills, and the codex/commandcode/claude-only skills without e
 | `ui-ux-pro-max` | python3 (scripts included) |
 | `diagnosing-bugs` | bash (template script included) |
 | `browser-testing-with-devtools` | Chrome + devtools MCP |
+| `openui` (1 skill + 17 refs) | vendor-neutral generative UIs; model calls go through OpenUI Gateway, BYOK supported, no API keys to handle |
+| `floorplan` (1 skill + `plugins/floorplan/`) | node 18+. No hooks, MCP servers or dependencies. The map's Ask bar needs a host CLI (the Claude Code CLI or Codex); without one the map still renders, but the Ask bar is dead |
+| `pstack` pack (62 skills, `plugins/pstack/`) | Cursor-authored. The 27 `principle-*` rules are plain drop-in markdown. The rest spawn Cursor subagents with per-role models and use `/loop` + Custom Modes; `statechart` also needs node/bun and TLA+ tooling. `/deslop` comes from the sibling `cursor-team-kit` plugin |
 
 ### ⚠️ Tier 3 — Portable but agent-locked (works only if you run that agent again)
 
@@ -68,7 +71,7 @@ skills, 14 Merlin skills, and the codex/commandcode/claude-only skills without e
 
 ## Filter 2 — "Which artifacts can the whole dev team apply?"
 
-### ✅ Universal engineering skills — safe for every member, any stack (38)
+### ✅ Universal engineering skills — safe for every member, any stack (38 + 27 pstack rules)
 
 `tdd`, `test-driven-development`, `code-review`, `code-review-and-quality`, `security-audit`,
 `security-and-hardening`, `diagnosing-bugs`, `debugging-and-error-recovery`, `codebase-design`,
@@ -78,7 +81,21 @@ skills, 14 Merlin skills, and the codex/commandcode/claude-only skills without e
 `spec-driven-development`, `incremental-implementation`, `deprecation-and-migration`,
 `code-simplification`, `context-engineering`, `doubt-driven-development`, `karpathy-guidelines`,
 `using-agent-skills`, `find-skills`, `grilling`, `pr`, `prototype`, `research`, `wizard`,
-`handoff-writer`, `improve-codebase-architecture`, `retro`, `triage`, `to-spec`, `to-tickets`
+`handoff-writer`, `improve-codebase-architecture`, `retro`, `triage`, `to-spec`, `to-tickets`,
+`verified-agent-loop`, `verify` (verified-agent-loop bundle + automation-loop bundle: orchestrator + Prove-phase skill; invariants P1–P5; machine-readable envelope, phase runner, merge phase, self-improvement)
+
+Plus pstack's 27 one-rule `principle-*` skills — each is a single engineering rule in plain
+markdown, safe for anyone: `principle-attack-the-premise`, `principle-boundary-discipline`,
+`principle-build-the-lever`, `principle-encode-lessons-in-structure`,
+`principle-exhaust-the-design-space`, `principle-experience-first`, `principle-explain-the-number`,
+`principle-fix-root-causes`, `principle-foundational-thinking`, `principle-guard-the-context-window`,
+`principle-laziness-protocol`, `principle-make-operations-idempotent`,
+`principle-migrate-callers-then-delete-legacy-apis`, `principle-minimize-reader-load`,
+`principle-model-the-domain`, `principle-never-block-on-the-human`,
+`principle-outcome-oriented-execution`, `principle-prove-it-works`,
+`principle-redesign-from-first-principles`, `principle-separate-before-serializing-shared-state`,
+`principle-sequence-verifiable-units`, `principle-subtract-before-you-add`,
+`principle-test-behavior-not-implementation`, `principle-type-system-discipline`
 
 ### ✅ Frontend/product team (11)
 
@@ -109,5 +126,5 @@ per-developer setup. Everything else stays personal.
 
 ---
 
-*Counts: 145 SKILL.md skills verified with valid frontmatter · 6 `bmad-*` doc modules (need BMAD installer)
+*Counts: 215 SKILL.md skills verified with valid frontmatter · 6 `bmad-*` doc modules (need BMAD installer)
 · machine-compiled `__pycache__` removed · secret greps clean as of the initial commit.*
