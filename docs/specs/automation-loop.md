@@ -33,7 +33,7 @@ Deliver a portable automation-loop bundle that refines verified-agent-loop by re
 17. As a host integrator, I want the adapter boundary documented, so that each host knows what it must implement.
 18. As a maintainer, I want existing skills and invariants referenced by name only, so that their rules are not duplicated or drifted.
 19. As a concurrent operator, I want artifacts pointer-friendly (paths/SHAs, no pasted blobs), so that records stay small and auditable.
-20. As a documentation reader, I want README/PORTABILITY/WORKFLOWS/GLOSSARY/docs to reference the bundle, so that the workflow is discoverable.
+20. As a documentation reader, I want README/PORTABILITY/WORKFLOWS/GLOSSARY/docs to reference the bundle, so that the bundle is discoverable.
 21. As a maintainer, I want the spec decision-complete, so that implementation proceeds with no unresolved design choices.
 22. As an operator, I want host extension-point findings captured, so that adapter expectations are grounded in real host capabilities.
 23. As an operator, I want merge to never be unattended (no host supports it), so that the one-way-door stance is enforced everywhere.
@@ -70,7 +70,7 @@ artifact_bundle:
   judge_verdict: <path|null>
   gate_cards: [<path>]
   correction_records: [<path>]
-  revised_plan: <path|null>          # added by self-improvement (ticket 21)
+  revised_plan: <path|null>          # added by self-improvement (see §4.7)
 gate_status:
   current_phase: <string>           # required (refined phase name)
   blocked: <bool>                   # required

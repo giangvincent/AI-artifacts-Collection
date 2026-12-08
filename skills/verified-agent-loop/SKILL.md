@@ -178,7 +178,6 @@ Relationship: principle-prove-it-works — proof standard; referenced by name, r
 Relationship: show-me-your-work — decision/evidence trail convention; referenced by name, rules not copied.
 Relationship: pstack-tdd — deterministic correction checks; referenced by name, rules not copied.
 Relationship: principle-never-block-on-the-human — reversible-vs-irreversible baseline for P4; referenced by name, rules not copied.
-Relationship: automation-loop spec (`docs/specs/automation-loop.md`) — refined phases, machine-readable envelope, runner, merge gating, self-improvement; referenced by name, rules not copied.
 
 ## Boundaries
 
@@ -188,4 +187,6 @@ Relationship: automation-loop spec (`docs/specs/automation-loop.md`) — refined
 - Portable core contract; host-specific hard-block adapters are out of scope.
 - Existing skills keep their own rules; none is merged or rewritten.
 - No second orchestrator skill: the phase runner extends this skill (automation layer).
-- Portable core policy vs host-specific adapters (runtime hard-block, scheduling/durability, skill invocation, merge execution, envelope storage): adapters are out of scope of the core contract.
+- Portable (core): phase order and invariant ownership; envelope schema and concurrency protocol; gate classification and gate-card schema; judge input bundle (hard exclusion of builder rationale); correction record and guard preference order; skill and invariant references by name.
+- Host-specific (adapters): runtime hard-block (exit 2 / deny / ask); scheduling and durability; skill invocation mechanism (context-invoked vs `$skill-name`); merge execution (git/PR); envelope storage. Adapters are out of scope of the core contract.
+- Host extension-point findings (research ticket 22; branch `research/host-extension-points`; `docs/research/host-extension-points.md`) are non-normative adapter notes; see spec §4.8. No host supports unattended merge.
