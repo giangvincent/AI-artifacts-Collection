@@ -25,7 +25,6 @@ Or via npm:
 
 ```bash
 cd tools/automation-monitor
-npm install
 npm start -- --envelope ../../docs/automation/runs/<slug>.md
 ```
 
@@ -49,8 +48,7 @@ and git SHA/commit ranges are handled per the convention.
 ## Dependencies
 
 YAML parsing uses a vendored copy of `js-yaml` at `vendor/js-yaml.cjs.js`
-(no install required to run). `package.json` also lists `js-yaml` for
-convenience.
+(no install required to run).
 
 ## Validation
 

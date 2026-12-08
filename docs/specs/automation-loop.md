@@ -108,6 +108,7 @@ The runner extends the agent-loop orchestrator skill (no second skill). It drive
 - Branch policy (after plan approval, before build): if on the default/non-feature branch (default `main`), create+checkout `agent-loop/<slug>-<YYYYMMDD-HHMM>` from that base; if on a feature branch, confirm with the operator before continuing; record the chosen branch in the envelope `branch` field (per `docs/automation/runs/README.md` §3.2). See `skills/agent-loop/SKILL.md` "Branch policy (after plan approval, before build)".
 - Gate (P4): classify reversible vs one-way-door before any risky action (incl. merge); emit gate card; block on approval for one-way doors; may recur.
 - test: invoke `/verify` (owns Prove); returns pass/fail/blocked.
+- Deterministic checks: during test/correction cycles, discover and run repo-appropriate deterministic checks (package scripts, CI hints) when available; reference P5 and pstack-tdd by name; do not claim pass without them.
 - merge: runner does NOT auto-merge and does NOT push a merge; emits gate card, blocks on approval (one-way door), and reaches merge-ready state only, ending at "ready to merge / PR guidance" (manual merge). Auto-merge opt-in is documented at the host-adapter level but is not executed by this session-driven flow; the runner never executes merge. See §4.6.
 - review: invoke isolated judge subagent on artifact bundle (goal, acceptance criteria, diff, proof record, feature map); hard-exclude builder rationale; verdict pass/fail with blocker/major/minor.
 - Failure handling: auto-run Correct → test/build, bounded to 3 retries (matching host Stop-hook cap), then hand off to human with correction record.
@@ -149,6 +150,7 @@ Host-specific (adapters): runtime hard-block (exit 2 / deny / ask), scheduling a
 - Apply on approval: the runner creates a new envelope version (version++) with goal/acceptance_criteria/scope/changed_surface updated from the approved proposal, archives the prior plan (pointer retained), and sets `current_phase = plan`.
 - Trigger: self-improvement produces a revised-plan proposal when there are findings (blocker/major/minor) or correction records. On a clean pass (no findings, no corrections), no proposal is produced (optionally an empty "no changes" record).
 - Interaction with envelope: adds `revised_plan: <path|null>` to `artifact_bundle`. The proposal is a separate file, not an in-place envelope edit, until approved.
+- Deterministic checks: during test/correction cycles, discover and run repo-appropriate deterministic checks (package scripts, CI hints) when available; reference P5 and pstack-tdd by name; do not claim pass without them.
 - Interaction with runner: self-improvement is the Correct phase expanded; on failure it auto-runs (bounded to 3 retries) and may emit a revised-plan proposal; on the final handoff (or on pass-with-minor-findings), the proposal is left for human approval without blocking Done.
 
 ### 4.8 Host extension points (research findings, non-normative)

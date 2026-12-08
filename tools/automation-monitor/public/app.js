@@ -1,8 +1,6 @@
 'use strict';
 
 const POLL_MS = 2000;
-let lastData = null;
-
 const $ = (id) => document.getElementById(id);
 
 function esc(s) {
@@ -171,33 +169,6 @@ function renderR7(d) {
   el.innerHTML = html;
 }
 
-function renderMeta(d) {
-  const fm = d.frontmatter || {};
-  const el = $('meta');
-  let html = '<div class="kv">';
-  const rows = [
-    ['version', fm.version],
-    ['branch', fm.branch],
-    ['goal', fm.goal],
-    ['updated_at', fm.updated_at],
-  ];
-  for (const [k, v] of rows) {
-    html += `<dt>${esc(k)}</dt><dd>${esc(v === null || v === undefined ? 'none' : v)}</dd>`;
-  }
-  // acceptance criteria count
-  if (Array.isArray(fm.acceptance_criteria)) {
-    html += `<dt>acceptance_criteria</dt><dd>${fm.acceptance_criteria.length} item(s)</dd>`;
-  }
-  if (Array.isArray(fm.changed_surface)) {
-    html += `<dt>changed_surface</dt><dd>${fm.changed_surface.length} item(s)</dd>`;
-  }
-  html += '</div>';
-  // scope
-  if (fm.scope) {
-    html += '<details><summary>scope</summary><pre class="small">' + esc(JSON.stringify(fm.scope, null, 2)) + '</pre></details>';
-  }
-  el.innerHTML = html;
-}
 
 function renderBody(d) {
   $('body').textContent = d.body || '';
@@ -205,7 +176,6 @@ function renderBody(d) {
 }
 
 function renderAll(data) {
-  lastData = data;
   renderErrors(data);
   renderWarnings(data);
   if (data.derived) {
@@ -217,7 +187,6 @@ function renderAll(data) {
     renderR6(data);
     renderR7(data);
   }
-  renderMeta(data);
   renderBody(data);
   $('lastFetched').textContent = 'last fetched: ' + new Date().toLocaleTimeString();
 }

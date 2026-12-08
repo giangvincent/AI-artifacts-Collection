@@ -259,7 +259,7 @@ monitor shows them as-is (producers should prefer pointers).
 - Default set (v1):
   1. `docs/specs/automation-loop.md`
   2. `docs/specs/verified-agent-loop.md`
-  3. `skills/agent-loop/SKILL.md` (or `skills/verified-agent-loop/SKILL.md` until renamed)
+  3. `skills/agent-loop/SKILL.md`
 - Render as a list of links; resolve each (§5) and badge exists/missing. A
   missing default is a warning (the spec/skill may have moved) but not fatal.
 - Note: the skill directory is `skills/agent-loop/` and the skill name is

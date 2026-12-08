@@ -167,6 +167,7 @@ The envelope's Artifact bundle holds pointers only (paths/SHAs, no blobs):
 3. Phase order: plan(Intake) → [hard gate approval] → [branch policy] → Gate(cross-cutting, before any risky action) → build(Build) → test(Prove via `/verify`) → merge(P4 gate) → review(Judge, isolated subagent on artifact bundle only) → on pass: Done; on fail: self-improvement(Correct) → loop back to test (or build if code changed).
 4. Gate (P4): classify reversible vs one-way-door before any risky action (incl. merge); emit gate card; block on approval for one-way doors; may recur.
 5. test: invoke `/verify` (owns Prove); returns pass/fail/blocked.
+   - Deterministic checks: during test/correction cycles, discover and run repo-appropriate deterministic checks (package scripts, CI hints) when available; reference P5 and pstack-tdd by name; do not claim pass without them.
 6. merge: emit gate card and block on approval (one-way door); produces merge-ready state only and ends at "ready to merge / PR guidance" — never auto-merges and never pushes a merge. Auto-merge opt-in is documented at the host-adapter level but is not executed by this flow (see "Merge phase gating").
 7. review: invoke isolated judge subagent on artifact bundle (goal, acceptance criteria, diff, proof record, feature map); hard-exclude builder rationale; verdict pass/fail with blocker/major/minor.
 8. On any failure, auto-run Correct → test/build, bounded to 3 retries, then hand off to human with correction record.
@@ -207,6 +208,7 @@ The envelope's Artifact bundle holds pointers only (paths/SHAs, no blobs):
 - Apply on approval: the runner creates a new envelope version (version++) with goal/acceptance_criteria/scope/changed_surface updated from the approved proposal, archives the prior plan (pointer retained), and sets `current_phase = plan`.
 - Trigger: self-improvement produces a revised-plan proposal when there are findings (blocker/major/minor) or correction records. On a clean pass (no findings, no corrections), no proposal is produced (optionally an empty "no changes" record).
 - Interaction with envelope: adds `revised_plan: <path|null>` to `artifact_bundle`. The proposal is a separate file, not an in-place envelope edit, until approved.
+- Deterministic checks: during test/correction cycles, discover and run repo-appropriate deterministic checks (package scripts, CI hints) when available; reference P5 and pstack-tdd by name; do not claim pass without them.
 - Interaction with runner: self-improvement is the Correct phase expanded; on failure it auto-runs (bounded to 3 retries) and may emit a revised-plan proposal; on the final handoff (or on pass-with-minor-findings), the proposal is left for human approval without blocking Done.
 
 ## Relationships
