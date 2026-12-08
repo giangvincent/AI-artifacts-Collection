@@ -1,0 +1,26 @@
+ts	phase	decision	why	evidence	result
+2026-12-08T03:07:59Z	chart	named destination as spec+skill pack refining verified-agent-loop	user asked for an automation loop; destination fixes scope	map issue 16	map created
+2026-12-08T03:07:59Z	chart	chose portable core + host-specific runner adapters	mirrors verified-agent-loop P4 adapter boundary; adapters out of scope of core	map 16 Notes	locked
+2026-12-08T03:07:59Z	chart	merge gated by P4 with auto-merge opt-in	merge is a one-way door; no host supports unattended merge (research 22)	map 16 Notes	locked
+2026-12-08T03:07:59Z	chart	self-improvement proposes revised plans for human approval	one-way door changes the plan; human gate required	map 16 Notes	locked
+2026-12-08T03:07:59Z	chart	envelope format left as a decision ticket	format question not yet sharp enough to answer in charting	map 16 Not yet specified (graduated later)	deferred
+2026-12-08T03:07:59Z	chart	created map with 6 tickets (5 grilling + 1 research)	frontier = phase-loop mapping + host research; rest blocked	map 16 children 17-22	charting done
+2026-12-08T03:07:59Z	research	host extension points: no host supports unattended merge	research ticket 22 AFK subagent; findings on throwaway branch	branch research/host-extension-points, docs/research/host-extension-points.md	resolved 22
+2026-12-08T03:07:59Z	wayfinder	resolved phase-loop mapping 1:1 onto verified-agent-loop	grilling round; accepted recommended mapping	issue 17 resolution comment	closed 17
+2026-12-08T03:07:59Z	wayfinder	resolved envelope: MD+YAML frontmatter, versioned RMW, convention+optional validator	grilling; no host provides locking so envelope carries own protocol	issue 18 resolution comment	closed 18
+2026-12-08T03:07:59Z	wayfinder	resolved runner: extends orchestrator skill; adapter boundary portable vs host-specific	grilling; failure auto-Correct bounded to 3 retries then handoff	issue 19 resolution comment	closed 19
+2026-12-08T03:07:59Z	wayfinder	resolved merge: reuses P4 gate card, auto-merge opt-in, revert rollback	grilling; runner gates but never executes merge	issue 20 resolution comment	closed 20
+2026-12-08T03:08:00Z	wayfinder	resolved self-improvement: revised-plan.md, gate-card approval, apply via new envelope version	grilling; approval answer recorded ambiguous, defaulted to gate card	issue 21 resolution comment	closed 21
+2026-12-08T03:08:00Z	to-spec	published automation-loop spec as issue 23 with ready-for-agent	map design-complete; spec synthesizes locked decisions	issue 23	published
+2026-12-08T03:08:00Z	to-tickets	published 3 implementation tickets 24-26 with blocking edges	vertical slices: spec doc -> skill -> touchpoints	issues 24,25,26	published
+2026-12-08T03:08:00Z	implement	created integration branch feat/automation-loop from feat/verified-agent-loop	base must contain verified-agent-loop bundle	branch feat/automation-loop	created
+2026-12-08T03:08:00Z	implement	implemented ticket 24: spec doc docs/specs/automation-loop.md	implementer subagent in worktree impl/24	commit e06752d, merge 60ff93f	merged
+2026-12-08T03:08:00Z	implement	implemented ticket 25: extended verified-agent-loop SKILL.md	implementer subagent in worktree impl/25 (retry after first errored)	commit 84de219, merge 6c9cf54	merged
+2026-12-08T03:08:00Z	implement	implemented ticket 26: repo touchpoints updated	implementer subagent in worktree impl/26	commit 6941966, merge e7b2105	merged
+2026-12-08T03:08:00Z	review	ran code-review (Standards + Spec axes) on integration branch	two parallel subagents; fixed point feat/verified-agent-loop	reports: trailing newline, workflow word, stale ticket ref, adapter boundary, host findings ref	findings raised
+2026-12-08T03:08:00Z	review	fixed all code-review findings in one implementer subagent	trailing newline, workflow->bundle, ticket 21->see 4.7, adapter boundary expanded, host findings ref added	commit 5df43dd, merge d1ca799	merged
+2026-12-08T03:08:00Z	closeout	closed tickets 23-26 and cleaned up worktrees	implementation complete; all acceptance criteria met	issues 23-26 closed; worktree list clean	done
+2026-12-08T03:10:43Z	wayfinder	graduated envelope format to MD+YAML frontmatter with versioned RMW (supersedes chart row)	research ticket 22 confirmed no host provides locking; envelope carries own protocol	issue 18 resolution comment	closed 18
+2026-12-08T03:10:43Z	wayfinder	ambiguous /implement-spec answer on issue 21 defaulted to gate card; user later approved pipeline	transparent default documented in issue 21 resolution comment; no re-confirmation obtained	issue 21 resolution comment	accepted-with-caveat
+2026-12-08T03:10:43Z	review	resolved unresolved research pointer by copying research file into integration branch	spec 4.8 and SKILL pointers now resolve without merging throwaway branch (preserves never-merged rule)	commit 05457dc, docs/research/host-extension-points.md	resolved
+2026-12-08T03:10:43Z	review	no executable tests added; bundle is doc/skill Markdown only	verification is contract checks and code review; optional validator deferred per spec 4.2	code review reports; .audit/automation-loop.tsv	N/A-doc-bundle
