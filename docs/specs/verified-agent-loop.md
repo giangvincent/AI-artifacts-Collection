@@ -62,7 +62,7 @@ Phase-specific schemas (proof record, feature map, judge verdict, gate card, cor
 
 Intake → Gate → Build → Prove → Judge → Done, with Correct as a conditional loop:
 
-- **Intake** → emits the shared envelope.
+- **Intake** → emits the shared envelope. (Automation layer adds a hard gate before Build: interactive interview → draft run artifact at `docs/automation/runs/<slug>.md` → recorded human approval; see `docs/specs/automation-loop.md` and `skills/agent-loop/SKILL.md` "Hard gate (must hold before build/test)".)
 - **Gate** (P4, cross-cutting before any risky action) → classifies reversible/one-way-door; emits a gate card; blocks on approval when one-way-door. May recur before any risky action.
 - **Build** → emits candidate change + diff/commit-range pointer + updated changed-surface pointer.
 - **Prove** (P1+P2, owned by `/verify`) → emits scoped feature map + end-user walkthrough evidence + proof record. No "done" claim without a proof record. Handoff to Judge is the proof bundle.

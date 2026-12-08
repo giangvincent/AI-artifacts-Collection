@@ -69,6 +69,31 @@ gate_status:
 - Validation: convention + optional validator; schema is defined here. Portable first.
 - Pointer-friendly: paths/SHAs, no pasted blobs. `current_phase` uses the refined phase names (plan, build, test, merge, review, self-improvement, done).
 
+## Hard gate (must hold before build/test)
+
+**No build or test phase, and no implementation work, may begin until all of the following hold. This gate is mandatory and non-bypassable.**
+
+1. **Interactive interview first.** Before any plan is finalized, run an interactive interview in the style of `grilling` / `domain-modeling` / `wayfinder` (one question at a time, relentless, recommended answers) until the operator confirms enough information is captured. Gather, at minimum:
+   - **Goal**
+   - **Acceptance criteria** (observable)
+   - **Scope / non-goals**
+   - **Constraints & risks**
+   - **Changed surface**
+   - **Branch intent** (target branch / PR intent)
+   Do not silently fill gaps; do not proceed on ambiguous acknowledgements ("sounds good", "sure", silence). Continue until the operator explicitly confirms shared understanding.
+
+2. **Draft plan/spec + envelope artifact.** Produce a draft plan/spec and the shared envelope as a committed run file at `docs/automation/runs/<slug>.md` (per `docs/automation/runs/README.md`), with frontmatter populated (goal, acceptance_criteria, scope, changed_surface, constraints_risks, artifact_bundle, gate_status) and a human-readable body containing the draft plan/spec. Set `gate_status.current_phase = plan` and `gate_status.blocked = true` (awaiting approval) until approval is recorded. No build/test work may start from an in-memory or uncommitted draft.
+
+3. **Explicit human approval, recorded.** Approval must be recorded in the run file before advancement. Minimum record (concrete, unambiguous): a line in the Markdown body of the form
+
+   `Approved by human: <operator> — <ISO-8601 timestamp> — "<approval statement>"`
+
+   placed under `## Approval record` or `## Hard gate approval`; the statement must reference the draft run path/slug. The orchestrator treats the absence of such a line, or an empty `<operator>`/`<timestamp>`/`<statement>`, as "not approved." Ambiguous acknowledgements do not count.
+
+4. **Refusal.** If the recorded approval is missing, the orchestrator MUST stop, leave `current_phase = plan` with `blocked = true` and `reason = "hard gate: human approval missing"`, and ask the operator for approval. It MUST NOT enter `build` or `test`, MUST NOT invoke `/verify`, and MUST NOT start implementation work (edits, commits, or any tool action that changes the codebase) until the approval record exists. On approval, update the envelope (version++) and set `current_phase` to the next planned phase with `blocked = false`.
+
+Relationship: this gate composes `grilling`, `domain-modeling`, and the interview style of `interview-me` by name; it references `docs/automation/runs/README.md` for the run-file convention. No rule text is copied.
+
 ## Phase loop (base contract)
 
 Intake → Gate → Build → Prove → Judge → Done, with Correct as a conditional loop-back:
@@ -116,7 +141,7 @@ The envelope's Artifact bundle holds pointers only (paths/SHAs, no blobs):
 
 ## Invocation procedure (base contract)
 
-1. **Intake**: create the shared envelope (Goal, acceptance criteria, scope/non-goals, changed surface, constraints/risks, empty artifact bundle, Gate status = Intake).
+1. **Intake**: create the shared envelope (Goal, acceptance criteria, scope/non-goals, changed surface, constraints/risks, empty artifact bundle, Gate status = Intake). Hard gate (see "Hard gate (must hold before build/test)"): complete the interactive interview and commit the draft run artifact at `docs/automation/runs/<slug>.md` with recorded human approval before proceeding.
 2. **Gate**: classify each planned risky action; create gate cards for one-way doors; block until approved.
 3. **Build**: make the candidate change; record diff/commit-range and changed-surface pointers.
 4. **Prove**: invoke `/verify` to collect proof (P1) and feature map/walkthrough evidence (P2); write into the envelope by pointer.
@@ -126,18 +151,20 @@ The envelope's Artifact bundle holds pointers only (paths/SHAs, no blobs):
 ## Refined invocation procedure (automation)
 
 1. Read envelope frontmatter (`current_phase`, `blocked`, `version`); resume from `current_phase`.
-2. Phase order: plan(Intake) → Gate(cross-cutting, before any risky action) → build(Build) → test(Prove via `/verify`) → merge(P4 gate) → review(Judge, isolated subagent on artifact bundle only) → on pass: Done; on fail: self-improvement(Correct) → loop back to test (or build if code changed).
-3. Gate (P4): classify reversible vs one-way-door before any risky action (incl. merge); emit gate card; block on approval for one-way doors; may recur.
-4. test: invoke `/verify` (owns Prove); returns pass/fail/blocked.
-5. merge: emit gate card and block on approval (one-way door); never auto-merge in the runner. Auto-merge is opt-in at the host-adapter level only when checks pass + approved (host executes git merge/PR).
-6. review: invoke isolated judge subagent on artifact bundle (goal, acceptance criteria, diff, proof record, feature map); hard-exclude builder rationale; verdict pass/fail with blocker/major/minor.
-7. On any failure, auto-run Correct → test/build, bounded to 3 retries, then hand off to human with correction record.
-8. Update envelope: increment `version` on each write (optimistic concurrency); on version conflict, re-read and retry.
-9. Outputs: updated envelope (`current_phase`, `blocked`, `reason`, `artifact_bundle` pointers).
+2. Hard gate (see "Hard gate (must hold before build/test)"): before advancing past `plan`, complete the interactive interview, commit the draft run artifact at `docs/automation/runs/<slug>.md`, and record explicit human approval. If missing, stop at `plan` with `blocked = true`, `reason = "hard gate: human approval missing"`, and ask for approval; do not enter `build` or `test`.
+3. Phase order: plan(Intake) → [hard gate approval] → Gate(cross-cutting, before any risky action) → build(Build) → test(Prove via `/verify`) → merge(P4 gate) → review(Judge, isolated subagent on artifact bundle only) → on pass: Done; on fail: self-improvement(Correct) → loop back to test (or build if code changed).
+4. Gate (P4): classify reversible vs one-way-door before any risky action (incl. merge); emit gate card; block on approval for one-way doors; may recur.
+5. test: invoke `/verify` (owns Prove); returns pass/fail/blocked.
+6. merge: emit gate card and block on approval (one-way door); never auto-merge in the runner. Auto-merge is opt-in at the host-adapter level only when checks pass + approved (host executes git merge/PR).
+7. review: invoke isolated judge subagent on artifact bundle (goal, acceptance criteria, diff, proof record, feature map); hard-exclude builder rationale; verdict pass/fail with blocker/major/minor.
+8. On any failure, auto-run Correct → test/build, bounded to 3 retries, then hand off to human with correction record.
+9. Update envelope: increment `version` on each write (optimistic concurrency); on version conflict, re-read and retry.
+10. Outputs: updated envelope (`current_phase`, `blocked`, `reason`, `artifact_bundle` pointers).
 
 ## Phase runner behaviour
 
 - Entry: read envelope frontmatter (`current_phase`, `blocked`, `version`); resume from `current_phase`.
+- Hard gate: before advancing from `plan` to `build`/`test`, verify the run file contains the recorded approval line (`Approved by human: ...`). If missing, set `blocked = true`, `reason = "hard gate: human approval missing"`, keep `current_phase = plan`, and stop to ask for approval. Never invoke `/verify` or start implementation work without it.
 - Resume: interrupted loops continue where they stopped; no phase is skipped or invoked out of order.
 - Failure handling: auto-run Correct → test/build, bounded to 3 retries (matching host Stop-hook cap), then hand off to human with correction record.
 - Envelope updates: increment `version` on each write; on conflict, re-read and retry.

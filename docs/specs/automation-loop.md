@@ -85,7 +85,7 @@ gate_status:
 
 The refined phases map 1:1 onto the verified-agent-loop phase loop, keeping all verified-agent-loop phases (none dropped) and adding/expanding two:
 
-- **plan** = Intake (emits the envelope; no single invariant owner).
+- **plan** = Intake (emits the envelope; no single invariant owner). Hard gate: interview → draft run artifact → recorded human approval must complete before `build`/`test` (see `skills/agent-loop/SKILL.md`).
 - **Gate** stays cross-cutting before any risky action, including merge (P4).
 - **build** = Build (emits candidate change + diff/commit-range pointer + updated changed-surface pointer).
 - **test** = Prove (P1 Verification-First + P2 User-Centric Simulation, owned by `/verify`).
@@ -103,6 +103,7 @@ The runner extends the agent-loop orchestrator skill (no second skill). It drive
 
 - Entry: read envelope frontmatter (`current_phase`, `blocked`, `version`); resume from `current_phase`.
 - Phase order: plan(Intake) → Gate(cross-cutting, before any risky action) → build(Build) → test(Prove via `/verify`) → merge(P4 gate) → review(Judge, isolated subagent on artifact bundle only) → on pass: Done; on fail: self-improvement(Correct) → loop back to test (or build if code changed).
+- Hard gate (pre-build/test): before advancing past `plan`, complete an interactive interview, commit a draft plan/spec + envelope at `docs/automation/runs/<slug>.md`, and record explicit human approval in the run (minimum record: `Approved by human: <operator> — <ISO-8601> — "<statement>"`). The runner refuses to enter `build`/`test` or start implementation work without it; see `skills/agent-loop/SKILL.md` "Hard gate (must hold before build/test)".
 - Gate (P4): classify reversible vs one-way-door before any risky action (incl. merge); emit gate card; block on approval for one-way doors; may recur.
 - test: invoke `/verify` (owns Prove); returns pass/fail/blocked.
 - merge: runner does NOT auto-merge; emits gate card, blocks on approval (one-way door). Auto-merge is opt-in at the host-adapter level only when checks pass + approved (host executes git merge/PR).
