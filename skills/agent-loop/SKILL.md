@@ -65,6 +65,7 @@ gate_status:
   reason: <string|null>             # required when blocked
 ```
 
+- `branch` (required string) is defined by `docs/automation/runs/README.md` §3.2 (Monitor v1 additions); this skill records the chosen branch there and references that convention rather than redefining it.
 - Concurrency: an update re-reads, increments `version`, and fails/retries if the version changed.
 - Validation: convention + optional validator; schema is defined here. Portable first.
 - Pointer-friendly: paths/SHAs, no pasted blobs. `current_phase` uses the refined phase names (plan, build, test, merge, review, self-improvement, done).
@@ -94,6 +95,16 @@ gate_status:
 
 Relationship: this gate composes `grilling`, `domain-modeling`, and the interview style of `interview-me` by name; it references `docs/automation/runs/README.md` for the run-file convention. No rule text is copied.
 
+## Branch policy (after plan approval, before build)
+
+After the hard gate approval is recorded and before any build work that commits changes, the run must be on a feature branch. This step sits between hard-gate approval and build; no implementation commits occur on the default branch.
+
+- Default base branch is `main` unless the run's "Branch intent" (gathered in the hard-gate interview) specifies otherwise.
+- If the current branch is the default/non-feature branch: create and checkout `agent-loop/<slug>-<YYYYMMDD-HHMM>` from that default base, where `<slug>` is the run slug and the timestamp is local wall-clock at branch creation. Record the chosen branch in the envelope frontmatter `branch` (required string per `docs/automation/runs/README.md` §3.2) and/or the body.
+- If already on a non-default/feature branch: ask the operator to confirm continuing there. On confirmation, record that branch in `branch`. On decline, create and checkout `agent-loop/<slug>-<YYYYMMDD-HHMM>` from the default base and record it.
+- The `branch` field convention is owned by `docs/automation/runs/README.md` §3.2; this skill references it and does not redefine it.
+- If branch creation/checkout fails, stop with `gate_status.blocked = true`, `reason = "branch policy: unable to establish feature branch"`, and hand off to the operator; do not enter `build`.
+
 ## Phase loop (base contract)
 
 Intake → Gate → Build → Prove → Judge → Done, with Correct as a conditional loop-back:
@@ -114,7 +125,7 @@ The refined phases map 1:1 onto the base loop, keeping all base phases (none dro
 - **Gate** stays cross-cutting before any risky action, including merge (P4).
 - **build** = Build (emits candidate change + diff/commit-range pointer + updated changed-surface pointer).
 - **test** = Prove (P1 Verification-First + P2 User-Centric Simulation, owned by `/verify`).
-- **merge** = NEW phase between test and review, owned by P4 (gate card + approval; auto-merge opt-in when checks pass).
+- **merge** = NEW phase between test and review, owned by P4 (gate card + approval; produces merge-ready state only — never auto-merges, never pushes a merge; loop ends at "ready to merge / PR guidance").
 - **review** = Judge (P3 Adversarial Grading).
 - **self-improvement** = Correct (P5) expanded: correction records + deterministic check/structural guard, plus a revised-plan proposal for human approval that feeds the next plan.
 - **→ plan** = loop-back from self-improvement (instead of Correct returning only to Prove/Build).
@@ -124,8 +135,8 @@ Invariant ownership is preserved from the base loop: P1+P2 own test/Prove, P3 ow
 
 ## Done / blocked contract
 
-- **Done** = envelope + proof record (`pass`) + scoped feature map (or no-user-facing-surface attestation) + judge verdict (`pass`) + no open one-way-door gate; any correction has a correction record.
-- **Blocked** = named blocker with pointer (missing proof, failed judge, pending gate approval, infeasible check needing structural-guard record).
+- **Done** = envelope + proof record (`pass`) + scoped feature map (or no-user-facing-surface attestation) + judge verdict (`pass`) + no open one-way-door gate; any correction has a correction record. The merge phase reaches merge-ready without executing a merge; the run ends at "ready to merge / PR guidance" (manual merge).
+- **Blocked** = named blocker with pointer (missing proof, failed judge, pending gate approval, infeasible check needing structural-guard record, branch policy failure).
 
 ## Artifact bundle pointers
 
@@ -141,7 +152,7 @@ The envelope's Artifact bundle holds pointers only (paths/SHAs, no blobs):
 
 ## Invocation procedure (base contract)
 
-1. **Intake**: create the shared envelope (Goal, acceptance criteria, scope/non-goals, changed surface, constraints/risks, empty artifact bundle, Gate status = Intake). Hard gate (see "Hard gate (must hold before build/test)"): complete the interactive interview and commit the draft run artifact at `docs/automation/runs/<slug>.md` with recorded human approval before proceeding.
+1. **Intake**: create the shared envelope (Goal, acceptance criteria, scope/non-goals, changed surface, constraints/risks, empty artifact bundle, Gate status = Intake). Hard gate (see "Hard gate (must hold before build/test)"): complete the interactive interview and commit the draft run artifact at `docs/automation/runs/<slug>.md` with recorded human approval before proceeding. After approval, apply the branch policy (see "Branch policy (after plan approval, before build)") before Build.
 2. **Gate**: classify each planned risky action; create gate cards for one-way doors; block until approved.
 3. **Build**: make the candidate change; record diff/commit-range and changed-surface pointers.
 4. **Prove**: invoke `/verify` to collect proof (P1) and feature map/walkthrough evidence (P2); write into the envelope by pointer.
@@ -152,10 +163,11 @@ The envelope's Artifact bundle holds pointers only (paths/SHAs, no blobs):
 
 1. Read envelope frontmatter (`current_phase`, `blocked`, `version`); resume from `current_phase`.
 2. Hard gate (see "Hard gate (must hold before build/test)"): before advancing past `plan`, complete the interactive interview, commit the draft run artifact at `docs/automation/runs/<slug>.md`, and record explicit human approval. If missing, stop at `plan` with `blocked = true`, `reason = "hard gate: human approval missing"`, and ask for approval; do not enter `build` or `test`.
-3. Phase order: plan(Intake) → [hard gate approval] → Gate(cross-cutting, before any risky action) → build(Build) → test(Prove via `/verify`) → merge(P4 gate) → review(Judge, isolated subagent on artifact bundle only) → on pass: Done; on fail: self-improvement(Correct) → loop back to test (or build if code changed).
+2a. Branch policy (see "Branch policy (after plan approval, before build)"): after approval is recorded and before entering `build`, ensure the run is on a feature branch per the policy (create+checkout `agent-loop/<slug>-<YYYYMMDD-HHMM>` from the default base when on the default branch; confirm with the operator when already on a feature branch) and record the chosen branch in the envelope `branch` field. If branch establishment fails, stop at `plan` with `blocked = true` and do not enter `build`.
+3. Phase order: plan(Intake) → [hard gate approval] → [branch policy] → Gate(cross-cutting, before any risky action) → build(Build) → test(Prove via `/verify`) → merge(P4 gate) → review(Judge, isolated subagent on artifact bundle only) → on pass: Done; on fail: self-improvement(Correct) → loop back to test (or build if code changed).
 4. Gate (P4): classify reversible vs one-way-door before any risky action (incl. merge); emit gate card; block on approval for one-way doors; may recur.
 5. test: invoke `/verify` (owns Prove); returns pass/fail/blocked.
-6. merge: emit gate card and block on approval (one-way door); never auto-merge in the runner. Auto-merge is opt-in at the host-adapter level only when checks pass + approved (host executes git merge/PR).
+6. merge: emit gate card and block on approval (one-way door); produces merge-ready state only and ends at "ready to merge / PR guidance" — never auto-merges and never pushes a merge. Auto-merge opt-in is documented at the host-adapter level but is not executed by this flow (see "Merge phase gating").
 7. review: invoke isolated judge subagent on artifact bundle (goal, acceptance criteria, diff, proof record, feature map); hard-exclude builder rationale; verdict pass/fail with blocker/major/minor.
 8. On any failure, auto-run Correct → test/build, bounded to 3 retries, then hand off to human with correction record.
 9. Update envelope: increment `version` on each write (optimistic concurrency); on version conflict, re-read and retry.
@@ -165,6 +177,7 @@ The envelope's Artifact bundle holds pointers only (paths/SHAs, no blobs):
 
 - Entry: read envelope frontmatter (`current_phase`, `blocked`, `version`); resume from `current_phase`.
 - Hard gate: before advancing from `plan` to `build`/`test`, verify the run file contains the recorded approval line (`Approved by human: ...`). If missing, set `blocked = true`, `reason = "hard gate: human approval missing"`, keep `current_phase = plan`, and stop to ask for approval. Never invoke `/verify` or start implementation work without it.
+- Branch policy: after hard-gate approval and before `build`, apply the branch policy (create+checkout `agent-loop/<slug>-<YYYYMMDD-HHMM>` from the default base when on the default branch; confirm with the operator when already on a feature branch) and record the chosen branch in the envelope `branch` field. If branch establishment fails, set `blocked = true`, `reason = "branch policy: unable to establish feature branch"`, keep `current_phase = plan`, and stop. See "Branch policy (after plan approval, before build)".
 - Resume: interrupted loops continue where they stopped; no phase is skipped or invoked out of order.
 - Failure handling: auto-run Correct → test/build, bounded to 3 retries (matching host Stop-hook cap), then hand off to human with correction record.
 - Envelope updates: increment `version` on each write; on conflict, re-read and retry.
@@ -178,10 +191,12 @@ The envelope's Artifact bundle holds pointers only (paths/SHAs, no blobs):
   - Blast radius: changed files + target branch.
   - Rollback/undo: revert commit (git revert of the merge commit; record the revert SHA in the card post-merge).
   - Approval state: `pending` / `approved` / `rejected`.
-- Auto-merge opt-in: config flag (e.g. `auto_merge: true`), default off (gated). Host adapter executes the merge only when: flag on AND Prove (test) passes AND approval granted. No host supports unattended merge, so even with opt-in the host adapter performs the git/PR merge and records the result; the runner itself never executes merge.
-- Auto-merge condition note: merge occurs before review in the phase order (test → merge → review), so "checks pass" at merge time = Prove pass + no pending gate + approval. Review (Judge) runs post-merge and may still fail, triggering self-improvement (Correct) loop-back.
+- End state: the merge phase reaches **merge-ready** only — checks/proofs/gates satisfied per the rules — and emits "ready to merge / PR guidance". The loop **never auto-merges and never pushes a merge**; it does not execute the merge. The human operator performs the merge manually (or via their own PR workflow) using the guidance.
+- Approval here means the human handles the merge manually: an `approved` gate card authorizes the operator to merge; it does not cause the runner or host to merge. On `rejected`, the merge phase stays blocked and the loop hands off to human.
+- Auto-merge opt-in (documented, not executed by this flow): a config flag (e.g. `auto_merge: true`), default off, is a host-adapter-level concept. Even where a host adapter supports it, this session-driven flow does not invoke merge execution; the runner itself never executes merge and never pushes. The opt-in flag is recorded for host/adapter reference only.
+- "Checks pass" at merge time = Prove (test) pass + no pending one-way-door gate + approval recorded. Merge occurs before review in the phase order (test → merge → review), so review (Judge) runs after the merge phase and may still fail, triggering self-improvement (Correct) loop-back. On a clean pass the run ends at merge-ready + "ready to merge / PR guidance".
 - Rollback: revert commit (portable across hosts). Force-push/branch-reset is itself a one-way door and is not the default.
-- Runner interaction: runner emits the gate card and blocks on approval; it never executes merge. On approval (+ opt-in), the host adapter performs the merge and updates the gate card (approval state → approved, rollback revert SHA recorded). On rejection, the merge phase stays blocked and the loop hands off to human.
+- Runner interaction: runner emits the gate card and blocks on approval; it never executes merge and never pushes. On approval, the gate card moves to `approved` and the run is marked merge-ready with "ready to merge / PR guidance"; the operator performs the merge. On rejection, the merge phase stays blocked and the loop hands off to human.
 - Storage: gate card is a file pointed from the envelope's `artifact_bundle.gate_cards` (one per merge attempt).
 
 ## Self-improvement

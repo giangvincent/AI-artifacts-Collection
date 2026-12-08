@@ -26,7 +26,7 @@ Portable artifacts gathered from every AI agent installed on this machine, extra
 > **Automation loop bundle (verified agent loop automation).** Machine-readable
 > envelope + phase runner over the verified-agent-loop bundle: refined phase loop
 > (plan → build → test → merge → review → self-improvement → plan), merge phase
-> gated by P4 (opt-in auto-merge), self-improvement producing revised-plan proposals.
+> gated by P4 (merge-ready only; never auto-merge, never push a merge), self-improvement producing revised-plan proposals.
 > Spec: [`docs/specs/automation-loop.md`](./docs/specs/automation-loop.md). Orchestrator:
 > [`/agent-loop`](./skills/agent-loop/SKILL.md); Prove:
 > [`/verify`](./skills/verify/SKILL.md).

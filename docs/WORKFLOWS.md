@@ -54,7 +54,7 @@ gains a machine-readable envelope (Markdown + YAML frontmatter, versioned,
 optimistic concurrency) and a phase runner over the refined phase loop (plan →
 build → test → merge → review → self-improvement → plan).
 [`/verify`](../skills/verify/SKILL.md) still owns the Prove phase. Adds a merge
-phase gated by P4 (opt-in auto-merge, revert-commit rollback) and a
+phase gated by P4 (merge-ready only; never auto-merge, never push a merge; revert-commit rollback) and a
 self-improvement phase that produces revised-plan proposals for human approval.
 Invariants P1–P5 retained by name. Spec:
 [`docs/specs/automation-loop.md`](./specs/automation-loop.md). Use it when the loop
