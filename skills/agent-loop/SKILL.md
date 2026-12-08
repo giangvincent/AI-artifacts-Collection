@@ -1,15 +1,15 @@
 ---
-name: verified-agent-loop
-description: "Model-invoked orchestrator for the verified agent loop and its automation layer: refined phase loop (plan→build→test→merge→review→self-improvement→plan), machine-readable envelope (YAML frontmatter), phase runner (resume, bounded retry), merge gating (P4), self-improvement (revised-plan proposal/approval/apply). References P1–P5 and existing skills by name; copies no rules."
+name: agent-loop
+description: "Model-invoked orchestrator for the agent loop and its automation layer: refined phase loop (plan→build→test→merge→review→self-improvement→plan), machine-readable envelope (YAML frontmatter), phase runner (resume, bounded retry), merge gating (P4), self-improvement (revised-plan proposal/approval/apply). References P1–P5 and existing skills by name; copies no rules. Invoked as /agent-loop."
 ---
 
-# Verified Agent Loop
+# Agent Loop
 
-Model-invoked orchestrator for the verified agent loop and its automation layer. Owns the phase loop (base + refined), the shared artifact envelope (human-readable body + machine-readable YAML frontmatter), and the artifact bundle pointers. References the P1–P5 invariants and existing skills by name; copies no rule text. Specs: `docs/specs/verified-agent-loop.md` (base) and `docs/specs/automation-loop.md` (automation layer).
+Model-invoked orchestrator for the agent loop and its automation layer. Owns the phase loop (base + refined), the shared artifact envelope (human-readable body + machine-readable YAML frontmatter), and the artifact bundle pointers. References the P1–P5 invariants and existing skills by name; copies no rule text. Specs: `docs/specs/verified-agent-loop.md` (base) and `docs/specs/automation-loop.md` (automation layer).
 
 ## When to invoke
 
-Invoke as `/verified-agent-loop` when work must be carried to a verified "done" rather than a proxy ("compiles", "looks good", "I checked"). The loop is phase-gated; verification and grading are never skipped. The automation layer (refined phases, machine-readable envelope, runner, merge gating, self-improvement) is part of this same skill; no second orchestrator skill is created.
+Invoke as `/agent-loop` when work must be carried to a verified "done" rather than a proxy ("compiles", "looks good", "I checked"). The loop is phase-gated; verification and grading are never skipped. The automation layer (refined phases, machine-readable envelope, runner, merge gating, self-improvement) is part of this same skill; no second orchestrator skill is created.
 
 ## Invariants (referenced by name)
 
@@ -190,3 +190,4 @@ Relationship: principle-never-block-on-the-human — reversible-vs-irreversible 
 - Portable (core): phase order and invariant ownership; envelope schema and concurrency protocol; gate classification and gate-card schema; judge input bundle (hard exclusion of builder rationale); correction record and guard preference order; skill and invariant references by name.
 - Host-specific (adapters): runtime hard-block (exit 2 / deny / ask); scheduling and durability; skill invocation mechanism (context-invoked vs `$skill-name`); merge execution (git/PR); envelope storage. Adapters are out of scope of the core contract.
 - Host extension-point findings (research ticket 22; branch `research/host-extension-points`; `docs/research/host-extension-points.md`) are non-normative adapter notes; see spec §4.8. No host supports unattended merge.
+- Renamed from `verified-agent-loop` to `agent-loop`; host/Command Code touchpoints for the rename: `docs/agent-loop-commandcode-touchpoints.md`.

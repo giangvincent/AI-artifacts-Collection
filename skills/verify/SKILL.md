@@ -1,18 +1,18 @@
 ---
 name: verify
-description: "Owns the Prove phase of the verified-agent-loop: validates the proof-record schema, runs/collects checks against the real artifact, writes the proof record into the shared envelope, and returns pass/fail/blocked. Invoked as /verify."
+description: "Owns the Prove phase of the agent-loop: validates the proof-record schema, runs/collects checks against the real artifact, writes the proof record into the shared envelope, and returns pass/fail/blocked. Invoked as /verify."
 disable-model-invocation: true
 ---
 
 # Verify
 
-`/verify` is the standalone action skill that owns the **Prove** phase of the verified-agent-loop. It is the single, repeatable action for proof collection: it validates the proof-record schema, runs and collects the checks it can (commands, tests, screenshot/artifact pointers), writes the proof record into the shared artifact envelope, and returns `pass` / `fail` / `blocked`.
+`/verify` is the standalone action skill that owns the **Prove** phase of the agent-loop. It is the single, repeatable action for proof collection: it validates the proof-record schema, runs and collects the checks it can (commands, tests, screenshot/artifact pointers), writes the proof record into the shared artifact envelope, and returns `pass` / `fail` / `blocked`.
 
 `/verify` does not invent fixes and does not stand in for the judge. Deterministic-fix authoring is delegated to `pstack-tdd`; proof-standard judgment is delegated to `principle-prove-it-works`; failure triage and correction records belong to P5.
 
 ## When to Use
 
-- During the Prove phase of a verified-agent-loop run, after Build has produced a candidate change + diff/commit-range pointer.
+- During the Prove phase of a agent-loop run, after Build has produced a candidate change + diff/commit-range pointer.
 - Whenever proof must be (re)collected for an envelope's acceptance criteria and changed surface.
 - To re-run proof collection after a Correct loop-back, before returning to Judge.
 

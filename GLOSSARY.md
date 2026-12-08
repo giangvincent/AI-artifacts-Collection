@@ -84,7 +84,7 @@ _Avoid_: hook, plugin
 **Verified agent loop bundle**:
 The portable, host-agnostic "done" contract in this repo: spec
 [`docs/specs/verified-agent-loop.md`](./docs/specs/verified-agent-loop.md), orchestrator skill
-`verified-agent-loop` (`/verified-agent-loop`), and standalone skill `verify` (`/verify`),
+`agent-loop` (`/agent-loop`), and standalone skill `verify` (`/verify`),
 implementing five invariants by name — P1 Verification-First, P2 User-Centric Simulation,
 P3 Adversarial Grading, P4 Safety Gatekeeping, P5 Deterministic Error Correction.
 _Avoid_: workflow, pipeline, checklist
@@ -92,7 +92,7 @@ _Avoid_: workflow, pipeline, checklist
 **Verified agent loop (automation)** (automation-loop bundle):
 A refinement of the verified agent loop bundle by reference: spec
 [`docs/specs/automation-loop.md`](./docs/specs/automation-loop.md), same orchestrator skill
-`verified-agent-loop` (`/verified-agent-loop`) and standalone skill `verify` (`/verify`),
+`agent-loop` (`/agent-loop`) and standalone skill `verify` (`/verify`),
 adding a machine-readable envelope (Markdown + YAML frontmatter, versioned, optimistic
 concurrency), a phase runner over the refined phase loop (plan → build → test → merge →
 review → self-improvement → plan), a merge phase gated by P4 (opt-in auto-merge,

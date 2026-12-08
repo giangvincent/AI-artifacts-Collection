@@ -1,6 +1,6 @@
 # Automation Loop: phase runner + machine-readable envelope over verified-agent-loop
 
-A portable, host-agnostic automation layer that refines the verified-agent-loop bundle (spec `docs/specs/verified-agent-loop.md`; orchestrator skill `verified-agent-loop`; skill `verify`) by reference. It adds a machine-readable envelope, a phase runner that drives the refined phase loop (plan → build → test → merge → review → self-improvement → plan), a merge phase gated by P4 with opt-in auto-merge, and a self-improvement phase that produces revised-plan proposals for human approval. Existing skills and invariants are referenced by name; their rules are not copied. Portable core policy; host-specific runtime, scheduling, skill invocation, merge execution, and envelope storage are adapters.
+A portable, host-agnostic automation layer that refines the verified-agent-loop bundle (spec `docs/specs/verified-agent-loop.md`; orchestrator skill `agent-loop`; skill `verify`) by reference. It adds a machine-readable envelope, a phase runner that drives the refined phase loop (plan → build → test → merge → review → self-improvement → plan), a merge phase gated by P4 with opt-in auto-merge, and a self-improvement phase that produces revised-plan proposals for human approval. Existing skills and invariants are referenced by name; their rules are not copied. Portable core policy; host-specific runtime, scheduling, skill invocation, merge execution, and envelope storage are adapters.
 
 ---
 
@@ -10,7 +10,7 @@ The verified-agent-loop bundle defines a portable "done" contract (phases Intake
 
 ## 2. Solution
 
-Deliver a portable automation-loop bundle that refines verified-agent-loop by reference: (1) a machine-readable envelope (Markdown + YAML frontmatter, versioned, optimistic concurrency) coexisting with the human-readable body; (2) a phase runner (extending the verified-agent-loop orchestrator skill) that drives the refined phase loop plan → build → test → merge → review → self-improvement → plan, with Gate cross-cutting before any risky action; (3) a merge phase gated by P4 with opt-in auto-merge and revert-commit rollback; (4) a self-improvement phase that analyzes findings and produces a revised-plan proposal for human approval, applying via a new envelope version. Portable core policy; host-specific adapters (hooks/mods) for runtime hard-block, scheduling, skill invocation, merge execution, and envelope storage. Existing skills and invariants referenced by name only.
+Deliver a portable automation-loop bundle that refines verified-agent-loop by reference: (1) a machine-readable envelope (Markdown + YAML frontmatter, versioned, optimistic concurrency) coexisting with the human-readable body; (2) a phase runner (extending the agent-loop orchestrator skill) that drives the refined phase loop plan → build → test → merge → review → self-improvement → plan, with Gate cross-cutting before any risky action; (3) a merge phase gated by P4 with opt-in auto-merge and revert-commit rollback; (4) a self-improvement phase that analyzes findings and produces a revised-plan proposal for human approval, applying via a new envelope version. Portable core policy; host-specific adapters (hooks/mods) for runtime hard-block, scheduling, skill invocation, merge execution, and envelope storage. Existing skills and invariants referenced by name only.
 
 ## 3. User Stories
 
@@ -44,7 +44,7 @@ Deliver a portable automation-loop bundle that refines verified-agent-loop by re
 ### 4.1 Package and invocation
 
 - Spec doc at `docs/specs/automation-loop.md` (refines `docs/specs/verified-agent-loop.md` by reference; does not replace it).
-- The phase runner extends the existing orchestrator skill `verified-agent-loop` (`/verified-agent-loop`); no second orchestrator skill is created. The skill gains the refined phases (merge, self-improvement) and the machine-readable envelope.
+- The phase runner extends the existing orchestrator skill `agent-loop` (`/agent-loop`); no second orchestrator skill is created. The skill gains the refined phases (merge, self-improvement) and the machine-readable envelope.
 - Standalone skill `verify` (`/verify`) continues to own the Prove phase (P1+P2).
 - New artifact types: machine-readable envelope (frontmatter), merge gate card, revised-plan proposal (pointed from the envelope).
 
@@ -99,7 +99,7 @@ Invariant ownership is preserved from verified-agent-loop: P1+P2 own test/Prove,
 
 ### 4.4 Phase runner interface
 
-The runner extends the verified-agent-loop orchestrator skill (no second skill). It drives the refined phase loop over the machine-readable envelope:
+The runner extends the agent-loop orchestrator skill (no second skill). It drives the refined phase loop over the machine-readable envelope:
 
 - Entry: read envelope frontmatter (`current_phase`, `blocked`, `version`); resume from `current_phase`.
 - Phase order: plan(Intake) → Gate(cross-cutting, before any risky action) → build(Build) → test(Prove via `/verify`) → merge(P4 gate) → review(Judge, isolated subagent on artifact bundle only) → on pass: Done; on fail: self-improvement(Correct) → loop back to test (or build if code changed).
@@ -162,14 +162,14 @@ Grounded in research ticket 22 (findings on branch `research/host-extension-poin
 
 ### 4.9 Composition and boundaries
 
-- Every new skill references existing skills (`verified-agent-loop`, `verify`, `principle-prove-it-works`, `show-me-your-work`, `pstack-tdd`, `principle-never-block-on-the-human`) by name with one `Relationship` line; no rule text is copied.
+- Every new skill references existing skills (`agent-loop`, `verify`, `principle-prove-it-works`, `show-me-your-work`, `pstack-tdd`, `principle-never-block-on-the-human`) by name with one `Relationship` line; no rule text is copied.
 - P1–P5 own only their schemas/glue; this bundle owns the automation layer (envelope, runner, merge, self-improvement) and references P1–P5 by name.
 - Portable policy vs host hard-block adapters boundary: adapters are out of scope of the core contract (host-specific), mirroring verified-agent-loop P4.
 
 ### 4.10 Repo touchpoints
 
 - Spec at `docs/specs/automation-loop.md`.
-- Skills: update `skills/verified-agent-loop/SKILL.md` (refined phases, envelope, runner); `skills/verify/SKILL.md` unchanged (owns Prove).
+- Skills: update `skills/agent-loop/SKILL.md` (refined phases, envelope, runner); `skills/verify/SKILL.md` unchanged (owns Prove).
 - README, PORTABILITY, WORKFLOWS, GLOSSARY, and docs updated to reference the bundle and its invariants by name.
 - Non-normative adapter notes (Command Code/Codex/Claude hook points) deferred until core contract is stable.
 
