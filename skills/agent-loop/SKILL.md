@@ -105,6 +105,20 @@ After the hard gate approval is recorded and before any build work that commits 
 - The `branch` field convention is owned by `docs/automation/runs/README.md` §3.2; this skill references it and does not redefine it.
 - If branch creation/checkout fails, stop with `gate_status.blocked = true`, `reason = "branch policy: unable to establish feature branch"`, and hand off to the operator; do not enter `build`.
 
+## Monitor launch (cross-cutting)
+
+**Rule: when the envelope is written or resumed and no monitor is serving it, launch the monitor.** This applies at `plan` (first envelope write) and on resume alike — "resumed" is just "an envelope exists". Both invocation procedures reference this rule by name; its mechanics live here, once. The monitor is a read-only amenity: the loop never blocks, fails, or retries on a monitor problem.
+
+Mechanics:
+
+1. **Opt-out:** if `AGENT_LOOP_MONITOR=off`, skip entirely — no server, no `## Monitor` section, no probe.
+2. **Probe first, never spawn blind:** GET `http://localhost:<port>/api/envelope` on the recorded port (default `4173` when unrecorded). If it responds for this envelope (`envelopePath` in the response matches this run's envelope path), reuse the running server and leave its `## Monitor` section as-is. Otherwise continue.
+3. **Port scan:** try ports `4173` through `4183`.
+4. **Launch:** run the bundled monitor as a background process: `node "${COMMANDCODE_SKILL_DIR}/monitor/server.js" --envelope <absolute-envelope-path> --port <port>` (resolve the skill directory as an absolute path when `${COMMANDCODE_SKILL_DIR}` is unavailable). Confirm with a probe before recording; a port whose server exits immediately with a server error is busy — move to the next.
+5. **Record:** rewrite a `## Monitor` section in the envelope body, in place, with exactly three things: the URL, the PID (`kill <PID>` to stop), and the envelope path the server was pointed at. Take the PID from the listening port (`lsof -nP -iTCP:<port> -sTCP:LISTEN`), not from the launcher's `$!` — wrapper processes lie. Follow the envelope's versioned read-modify-write protocol; no frontmatter or schema change.
+6. **Degrade, never block:** if all scan ports are busy or node is missing/unrunnable, print the manual command and continue.
+7. **Liveness truth:** the HTTP probe decides liveness; the recorded PID exists for the operator's `kill`, never for the loop's decision (PID reuse lies).
+
 ## Phase loop (base contract)
 
 Intake → Gate → Build → Prove → Judge → Done, with Correct as a conditional loop-back:
@@ -152,7 +166,7 @@ The envelope's Artifact bundle holds pointers only (paths/SHAs, no blobs):
 
 ## Invocation procedure (base contract)
 
-1. **Intake**: create the shared envelope (Goal, acceptance criteria, scope/non-goals, changed surface, constraints/risks, empty artifact bundle, Gate status = Intake). Hard gate (see "Hard gate (must hold before build/test)"): complete the interactive interview and commit the draft run artifact at `docs/automation/runs/<slug>.md` with recorded human approval before proceeding. After approval, apply the branch policy (see "Branch policy (after plan approval, before build)") before Build.
+1. **Intake**: create the shared envelope (Goal, acceptance criteria, scope/non-goals, changed surface, constraints/risks, empty artifact bundle, Gate status = Intake). Hard gate (see "Hard gate (must hold before build/test)"): complete the interactive interview and commit the draft run artifact at `docs/automation/runs/<slug>.md` with recorded human approval before proceeding. After approval, apply the branch policy (see "Branch policy (after plan approval, before build)") before Build. When the run envelope is written or resumed, apply the monitor launch rule (see "Monitor launch (cross-cutting)").
 2. **Gate**: classify each planned risky action; create gate cards for one-way doors; block until approved.
 3. **Build**: make the candidate change; record diff/commit-range and changed-surface pointers.
 4. **Prove**: invoke `/verify` to collect proof (P1) and feature map/walkthrough evidence (P2); write into the envelope by pointer.
@@ -162,7 +176,7 @@ The envelope's Artifact bundle holds pointers only (paths/SHAs, no blobs):
 ## Refined invocation procedure (automation)
 
 1. Read envelope frontmatter (`current_phase`, `blocked`, `version`); resume from `current_phase`.
-2. Hard gate (see "Hard gate (must hold before build/test)"): before advancing past `plan`, complete the interactive interview, commit the draft run artifact at `docs/automation/runs/<slug>.md`, and record explicit human approval. If missing, stop at `plan` with `blocked = true`, `reason = "hard gate: human approval missing"`, and ask for approval; do not enter `build` or `test`.
+2. Hard gate (see "Hard gate (must hold before build/test)"): before advancing past `plan`, complete the interactive interview, commit the draft run artifact at `docs/automation/runs/<slug>.md`, and record explicit human approval. If missing, stop at `plan` with `blocked = true`, `reason = "hard gate: human approval missing"`, and ask for approval; do not enter `build` or `test`. When the run envelope is written (the draft run artifact) or resumed, apply the monitor launch rule (see "Monitor launch (cross-cutting)").
 2a. Branch policy (see "Branch policy (after plan approval, before build)"): after approval is recorded and before entering `build`, ensure the run is on a feature branch per the policy (create+checkout `agent-loop/<slug>-<YYYYMMDD-HHMM>` from the default base when on the default branch; confirm with the operator when already on a feature branch) and record the chosen branch in the envelope `branch` field. If branch establishment fails, stop at `plan` with `blocked = true` and do not enter `build`.
 3. Phase order: plan(Intake) → [hard gate approval] → [branch policy] → Gate(cross-cutting, before any risky action) → build(Build) → test(Prove via `/verify`) → merge(P4 gate) → review(Judge, isolated subagent on artifact bundle only) → on pass: Done; on fail: self-improvement(Correct) → loop back to test (or build if code changed).
 4. Gate (P4): classify reversible vs one-way-door before any risky action (incl. merge); emit gate card; block on approval for one-way doors; may recur.
@@ -180,6 +194,7 @@ The envelope's Artifact bundle holds pointers only (paths/SHAs, no blobs):
 - Hard gate: before advancing from `plan` to `build`/`test`, verify the run file contains the recorded approval line (`Approved by human: ...`). If missing, set `blocked = true`, `reason = "hard gate: human approval missing"`, keep `current_phase = plan`, and stop to ask for approval. Never invoke `/verify` or start implementation work without it.
 - Branch policy: after hard-gate approval and before `build`, apply the branch policy (create+checkout `agent-loop/<slug>-<YYYYMMDD-HHMM>` from the default base when on the default branch; confirm with the operator when already on a feature branch) and record the chosen branch in the envelope `branch` field. If branch establishment fails, set `blocked = true`, `reason = "branch policy: unable to establish feature branch"`, keep `current_phase = plan`, and stop. See "Branch policy (after plan approval, before build)".
 - Resume: interrupted loops continue where they stopped; no phase is skipped or invoked out of order.
+- Monitor launch: when the run envelope is written or resumed and no monitor is serving it, apply the monitor launch rule — probe-first, port scan, degrade to printed guidance; never block the loop. See "Monitor launch (cross-cutting)".
 - Failure handling: auto-run Correct → test/build, bounded to 3 retries (matching host Stop-hook cap), then hand off to human with correction record.
 - Envelope updates: increment `version` on each write; on conflict, re-read and retry.
 - Outputs: updated envelope (`current_phase`, `blocked`, `reason`, `artifact_bundle` pointers).

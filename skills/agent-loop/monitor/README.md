@@ -8,14 +8,14 @@ collapsible section.
 ## Run
 
 ```bash
-node tools/automation-monitor/server.js --envelope <path> [--port 4173]
+node skills/agent-loop/monitor/server.js --envelope <path> [--port 4173]
 ```
 
 Examples:
 
 ```bash
-node tools/automation-monitor/server.js --envelope docs/automation/runs/auth-refactor-2026-03-14.md
-node tools/automation-monitor/server.js --envelope /abs/path/to/run.md --port 4173
+node skills/agent-loop/monitor/server.js --envelope docs/automation/runs/auth-refactor-2026-03-14.md
+node skills/agent-loop/monitor/server.js --envelope /abs/path/to/run.md --port 4173
 ```
 
 Then open http://localhost:4173. The page polls `/api/envelope` every 2s, so
@@ -24,7 +24,7 @@ edits to the envelope file appear automatically.
 Or via npm:
 
 ```bash
-cd tools/automation-monitor
+cd skills/agent-loop/monitor
 npm start -- --envelope ../../docs/automation/runs/<slug>.md
 ```
 
