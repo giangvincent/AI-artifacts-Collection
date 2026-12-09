@@ -19,8 +19,8 @@ repository. Update them as follows. This is a human checklist; nothing here is a
 
 1. **Saved prompts / slash-command definitions / agent configs**
    - Any host prompt or command that invokes `/verified-agent-loop` → change to `/agent-loop`.
-   - Search common locations: `~/.commandcode`, `~/.claude`, `~/.config`, project `.commandcode`/`.claude` dirs, and any saved prompt libraries.
-   - Suggested grep (run from `$HOME`): `grep -rl "verified-agent-loop" ~/.commandcode ~/.claude ~/.config 2>/dev/null`
+   - Search common locations: `~/.commandcode`, `~/.agents`, `~/.claude`, `~/.codex`, `~/.config`, project `.commandcode`/`.claude` dirs, and any saved prompt libraries.
+   - Suggested grep (run from `$HOME`): `grep -rl "verified-agent-loop" ~/.commandcode ~/.agents ~/.claude ~/.codex ~/.config 2>/dev/null`
 
 2. **Host skill registry / installed skill copies**
    - If the host copies or symlinks skills from this repo, re-sync so `skills/agent-loop` is present and the stale `skills/verified-agent-loop` copy is removed.

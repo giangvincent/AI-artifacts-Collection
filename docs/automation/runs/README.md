@@ -1,7 +1,7 @@
 # Monitor v1 — Envelope / Run Convention
 
 This document locks the convention for the **monitor v1** artifact that
-`tools/automation-monitor` watches. It is a documentation/spec convention only;
+`skills/agent-loop/monitor` watches. It is a documentation/spec convention only;
 no implementation is defined here beyond the contract the monitor (and any
 producer of these files) must follow.
 
@@ -346,7 +346,7 @@ Merge gated; awaiting approval (see gate card pointer).
 ## 10. Non-goals of this convention
 
 - No runtime/daemon behavior, scheduling, or file watching mechanism is specified
-  here. `tools/automation-monitor` owns transport; this doc owns the artifact
+  here. `skills/agent-loop/monitor` owns transport; this doc owns the artifact
   contract.
 - No write path: the monitor is read-only. Producers follow
   `automation-loop.md` §4.2 concurrency rules.
