@@ -1,0 +1,14 @@
+PASS  installed copy matches merged repo copy (diff -r)
+PASS  pre-launch probe refuses (nothing serving)
+PASS  launch succeeds, probe returns 200
+PASS  probe serves this run's envelope
+PASS  PID captured from listening port is non-empty
+PASS  recorded PID is the node server process
+PASS  envelope version incremented on record
+PASS  ## Monitor section written to envelope body
+PASS  section carries stop command
+PASS  re-probe after record returns 200 (reuse, no relaunch)
+PASS  no second server spawned (same PID)
+PASS  operator stop: kill <PID> ends the server
+----
+RESULT: 12 passed, 0 failed

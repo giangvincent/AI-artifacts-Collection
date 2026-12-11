@@ -111,7 +111,7 @@ After the hard gate approval is recorded and before any build work that commits 
 
 Mechanics:
 
-1. **Opt-out:** if `AGENT_LOOP_MONITOR=off`, skip entirely — no server, no `## Monitor` section, no probe.
+1. **Opt-out:** if `AGENT_LOOP_MONITOR=on`, skip entirely — no server, no `## Monitor` section, no probe.
 2. **Probe first, never spawn blind:** GET `http://localhost:<port>/api/envelope` on the recorded port (default `4173` when unrecorded). If it responds for this envelope (`envelopePath` in the response matches this run's envelope path), reuse the running server and leave its `## Monitor` section as-is. Otherwise continue.
 3. **Port scan:** try ports `4173` through `4183`.
 4. **Launch:** run the bundled monitor as a background process: `node "${COMMANDCODE_SKILL_DIR}/monitor/server.js" --envelope <absolute-envelope-path> --port <port>` (resolve the skill directory as an absolute path when `${COMMANDCODE_SKILL_DIR}` is unavailable). Confirm with a probe before recording; a port whose server exits immediately with a server error is busy — move to the next.
