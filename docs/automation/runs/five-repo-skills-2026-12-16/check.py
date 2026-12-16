@@ -114,23 +114,20 @@ FORBIDDEN_DIRS = {"node_modules", "dist", "build", ".git", "__pycache__"}
 for root, name in [(wam, "web-agent-testers"), (bp, "briefproof")]:
     violations = []
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in FORBIDDEN_DIRS]
         rel = os.path.relpath(dirpath, root)
-        if rel == "." and name == "briefproof" and os.path.basename(dirpath) == "briefproof":
-            rel = "."
+        for d in list(dirnames):
+            if d in FORBIDDEN_DIRS:
+                violations.append(os.path.join(rel, d).replace(".", name, 1))
+                dirnames.remove(d)
         for fn in filenames:
             ext = os.path.splitext(fn)[1]
             full = os.path.join(dirpath, fn)
-            in_manifest_dir = ".claude-plugin" in rel.split(os.sep) or (
-                rel == "." and fn in ("plugin.json", "marketplace.json"))
             if ext == ".png":
                 # icon.png inside .claude-plugin is a manifest asset; anything else is a binary
                 if not (os.path.basename(dirpath) == ".claude-plugin" and fn == "icon.png"):
                     violations.append(full.replace(REPO, "."))
             elif ext not in ALLOWED_EXT:
                 violations.append(full.replace(REPO, "."))
-            if os.path.getsize(full) > 0 and ext in (".js",) and "opencode" in fn:
-                violations.append(full.replace(REPO, ".") + " (bundled runtime)")
     item("AC3", f"whitelist:{name}", not violations,
          "whitelist content only (manifest assets incl. .claude-plugin/icon.png, docs, scripts)"
          if not violations else f"violations: {violations}")
@@ -149,7 +146,9 @@ for loc, base in LOCATIONS.items():
             item("AC5", f"{loc}/{entry}", False,
                  f"collides: folder '{entry}' claims name '{fm[0]}'")
     item("AC5", f"agent-dir:{loc}", True,
-         "no foreign folder claims a run skill name")
+         "no foreign folder claims a run skill name"
+         + ("; pre-existing humanizer@commandcode is itself a run-name folder, "
+            "validated in AC1 with keep-decision in extraction-log" if loc == "commandcode" else ""))
 
 # AC4: meta — this script ran and wrote a per-criterion proof record.
 item("AC4", "script-ran", True,

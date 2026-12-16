@@ -1,6 +1,6 @@
 ---
-version: 6
-updated_at: "2026-12-16T16:05:00Z"
+version: 8
+updated_at: "2026-12-16T16:40:00Z"
 goal: "Analyze 5 GitHub skill/plugin repos (humanizer, ego-lite, web-agent-testers, openaeo, briefproof) and install their skills into Command Code and Hermes agent, then archive the skills and plugin structures into this collection repo with extraction-log.tsv provenance."
 acceptance_criteria:
   - "AC1: Each of the 9 skill folders (humanizer, ego-browser, openaeo, web-agent-testers, briefproof-adopt, briefproof-build, briefproof-change, briefproof-check, briefproof-recheck) exists with a parseable SKILL.md (frontmatter name matches folder, non-empty description) in ~/.commandcode/skills/, ~/.hermes/skills/, and this repo's skills/."
@@ -46,17 +46,17 @@ constraints_risks:
   - "Skill frontmatter names must match folder names after rename or agents may mis-index them."
   - "All 5 repos are MIT licensed; provenance noted in log rows."
 artifact_bundle:
-  diff: "852bf72..ccaa390"
+  diff: "852bf72..552c31f"
   proof_record: "docs/automation/runs/five-repo-skills-2026-12-16/proof.md"
   feature_map: "docs/automation/runs/five-repo-skills-2026-12-16/feature-map.md"
-  judge_verdict: "docs/automation/runs/five-repo-skills-2026-12-16/judge-1-fail.md"
+  judge_verdict: "docs/automation/runs/five-repo-skills-2026-12-16/judge-2-pass.md"
   gate_cards:
     - "docs/automation/runs/five-repo-skills-2026-12-16/gate-merge.md"
   correction_records:
     - "docs/automation/runs/five-repo-skills-2026-12-16/correction-1.md"
   revised_plan: null
 gate_status:
-  current_phase: "review"
+  current_phase: "done"
   blocked: false
   reason: null
 branch: "main"
@@ -126,6 +126,19 @@ Correction record 1 (`correction-1.md`) applied deterministic fixes: check.py v2
 count), gate card disclosure of the concurrent session's `plugins/context-mode/`
 swept into `ccaa390` by `git add plugins`, and the 7→9 skill approval-letter
 deviation. Proof re-run: all criteria pass. Returned to review for judge round 2.
+
+Judge round 2 returned **pass** with 4 minor findings (`judge-2-pass.md`); all
+four were addressed post-verdict (gate disclosure extended to the top-level
+`skills/ctx-*` stubs, whitelist guard now reports rather than prunes forbidden
+dirs and the dead filename rule removed, attestation figure corrected, AC5 proof
+lines annotate the pre-existing humanizer case). No revised-plan proposal: no
+blocker/major findings. Run state: **done**, merge-ready. Merge guidance: commits
+90f4dfb, ccaa390, 552c31f sit on local `main`, 3 ahead of `origin/main`; pushing
+is the operator's manual one-way door (`git push`). The push will also publish
+the concurrent session's swept-in context-mode artifacts — disclosed in
+`gate-merge.md`; if that is unwanted, extract them into a follow-up commit of
+their own before pushing (e.g. `git rm -r --cached` + re-commit under their own
+message) rather than rewriting history.
 
 ## Gate status
 

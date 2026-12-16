@@ -43,4 +43,5 @@ what it needs to actually run.
 ## Attestation
 
 No new runtime automation (hooks/mods/MCP) was installed into either agent — the
-surface change is skill discovery only. Structural proof: `proof.md` (37/37 checks).
+surface change is skill discovery only. Structural proof: `proof.md` (43 item
+checks, ok=43 bad=0; AC1-AC5 all pass).

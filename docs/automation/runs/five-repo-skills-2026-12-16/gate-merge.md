@@ -15,10 +15,13 @@
 ## Full commit contents (disclosed after judge round 1)
 
 Commit `ccaa390` also contains files belonging to the concurrent session's run
-`context-mode-install-and-reextract-2026-12-16` (its `plugins/context-mode/` tree,
-including bundled JS runtimes `pi/index.js` and `opencode/plugin.js`). Cause: that
+`context-mode-install-and-reextract-2026-12-16`: its `plugins/context-mode/` tree
+(including bundled JS runtimes `pi/index.js` and `opencode/plugin.js`) plus three
+top-level skill stubs swept from it — `skills/ctx-doctor/SKILL.md`,
+`skills/ctx-stats/SKILL.md`, `skills/ctx-upgrade/SKILL.md`. Cause: that
 session had untracked files in this shared checkout when this run ran
-`git add plugins`, which swept them in. They are the other run's intact artifacts,
-committed under this run's message; the shared-branch rule (never rebase/reset a
-branch another session commits to) forbids rewriting, so attribution is recorded
-here and in the correction record instead. Correction round: 1 (2026-12-16).
+`git add plugins` (and the repo's skills tree was added by the same sweep);
+they are the other run's intact artifacts, committed under this run's message;
+the shared-branch rule (never rebase/reset a branch another session commits to)
+forbids rewriting, so attribution is recorded here and in the correction record
+instead. Correction round: 1 (2026-12-16).

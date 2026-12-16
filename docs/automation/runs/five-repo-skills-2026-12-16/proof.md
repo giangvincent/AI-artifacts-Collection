@@ -1,6 +1,6 @@
 # Proof record — five-repo-skills-2026-12-16
 
-Generated: 2026-12-16T15:23:49Z by check.py v2 (deterministic structural checks, python3 stdlib)
+Generated: 2026-12-16T15:30:34Z by check.py v2 (deterministic structural checks, python3 stdlib)
 
 Status: pass
 
@@ -71,6 +71,6 @@ Status: pass
 Status: pass
 
 - OK agent-dir:repo: no foreign folder claims a run skill name
-- OK agent-dir:commandcode: no foreign folder claims a run skill name
+- OK agent-dir:commandcode: no foreign folder claims a run skill name; pre-existing humanizer@commandcode is itself a run-name folder, validated in AC1 with keep-decision in extraction-log
 - OK agent-dir:hermes: no foreign folder claims a run skill name
 
