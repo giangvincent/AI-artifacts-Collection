@@ -1,6 +1,6 @@
 ---
-version: 2
-updated_at: "2026-12-16T22:20:00Z"
+version: 3
+updated_at: "2026-12-16T22:35:00Z"
 goal: "Install context-mode (mksglu/context-mode) into Command Code and Hermes Agent, then re-extract every installed agent artifact into this collection."
 acceptance_criteria:
   - "AC1: context-mode is installed and registered as an MCP server in both Command Code and Hermes Agent."
@@ -36,15 +36,15 @@ constraints_risks:
   - "Re-extraction can pull cached/vendor skill trees (e.g. Codex/Gemini caches with thousands of SKILL.md); dedupe by name + content and keep the existing extraction conventions."
   - "Operator chose to stay on main (no feature branch) for this run."
 artifact_bundle:
-  diff: null
-  proof_record: null
+  diff: "5073055..7086377"
+  proof_record: "docs/automation/runs/context-mode-install-and-reextract-2026-12-16.md#proof-record"
   feature_map: null
   judge_verdict: null
   gate_cards: []
   correction_records: []
   revised_plan: null
 gate_status:
-  current_phase: build
+  current_phase: review
   blocked: false
   reason: null
 branch: main
@@ -103,7 +103,12 @@ See frontmatter `constraints_risks`.
 
 ## Proof record
 
-Not yet produced (test phase pending).
+- AC1 pass: `command-code mcp list` shows context-mode (stdio, user, enabled); `hermes mcp list` shows context-mode enabled with 9/9 tools.
+- AC2 pass: `context-mode doctor` reports PASS for every native agent on PATH (codex, vscode, kiro, pi, opencode); the only WARN is `hook-seen: not seen yet, run one tool call`. Command Code and Hermes are not native context-mode adapters, so their registration is an MCP-server entry, verified by each host's own `mcp list`/`mcp test`.
+- AC3 pass: `skills/ctx-{doctor,stats,upgrade}`, `plugins/context-mode/`, `mcp/commandcode.json` (with context-mode), `hooks/context-mode*.json`, extraction-log rows.
+- AC4 pass: inventory scan over every agent home; 959 new skill folders copied (deduped by name + content), 7 plugin dirs, 1 refreshed extension manifest. Vendor/IDE trees excluded per the archive's conventions.
+- AC5 pass: README header counts regenerated (1469 log entries, 341 identical, 22 dropped, 1 replaced; 1189 skill folders) and table rows added.
+- AC6: secret-shaped scan of the changed tree found only documented placeholders (`AKIAIOSFODNN7EXAMPLE`, an `.env.example`, a README key-format example). MCP configs are key-redacted. `git status` shows only the run file plus another session's concurrent run file.
 
 ## Monitor
 
