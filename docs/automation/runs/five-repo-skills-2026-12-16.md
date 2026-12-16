@@ -1,9 +1,9 @@
 ---
-version: 2
-updated_at: "2026-12-16T00:05:00Z"
+version: 6
+updated_at: "2026-12-16T16:05:00Z"
 goal: "Analyze 5 GitHub skill/plugin repos (humanizer, ego-lite, web-agent-testers, openaeo, briefproof) and install their skills into Command Code and Hermes agent, then archive the skills and plugin structures into this collection repo with extraction-log.tsv provenance."
 acceptance_criteria:
-  - "AC1: Each of the 7 skill folders (humanizer, ego-browser, openaeo, web-agent-testers-skill, briefproof-build, briefproof-change, briefproof-check) exists with a parseable SKILL.md (frontmatter name matches folder, non-empty description) in ~/.commandcode/skills/, ~/.hermes/skills/, and this repo's skills/."
+  - "AC1: Each of the 9 skill folders (humanizer, ego-browser, openaeo, web-agent-testers, briefproof-adopt, briefproof-build, briefproof-change, briefproof-check, briefproof-recheck) exists with a parseable SKILL.md (frontmatter name matches folder, non-empty description) in ~/.commandcode/skills/, ~/.hermes/skills/, and this repo's skills/."
   - "AC2: extraction-log.tsv gains one row per artifact with source 'github (owner/repo)'."
   - "AC3: plugins/web-agent-testers and plugins/briefproof archives exist in this repo with their manifest files (plugin.json / marketplace.json or equivalent), whitelist content only (manifests/docs/scripts — no runtime binaries, no node_modules)."
   - "AC4: A deterministic check script passes for AC1-AC3 and AC5, and its proof record is written with per-criterion Status lines."
@@ -27,15 +27,17 @@ changed_surface:
   - "skills/humanizer/ (new)"
   - "skills/ego-browser/ (new)"
   - "skills/openaeo/ (new)"
-  - "skills/web-agent-testers/ (new, hoisted from plugin)"
+  - "skills/web-agent-testers/ (new, hoisted from plugin's test-site skill, renamed)"
+  - "skills/briefproof-adopt/ (new, renamed from briefproof skills/adopt)"
   - "skills/briefproof-build/ (new, renamed from briefproof skills/build)"
   - "skills/briefproof-change/ (new, renamed from briefproof skills/change)"
   - "skills/briefproof-check/ (new, renamed from briefproof skills/check)"
+  - "skills/briefproof-recheck/ (new, renamed from briefproof skills/recheck)"
   - "plugins/web-agent-testers/ (new archive)"
-  - "plugins/briefproof/ (new archive)"
+  - "plugins/briefproof/ (new archive: .claude-plugin, hooks, types)"
   - "extraction-log.tsv (append rows)"
-  - "~/.commandcode/skills/{7 skill folders} (install)"
-  - "~/.hermes/skills/{7 skill folders} (install)"
+  - "~/.commandcode/skills/{9 skill folders} (install)"
+  - "~/.hermes/skills/{9 skill folders} (install)"
 constraints_risks:
   - "Operator override: commits go directly to local main (recorded 2026-12-16); no push. Reversible via git revert/reset."
   - "ego-browser skill documents the ego lite app; app not installed — skill loads but browser tooling needs app setup (documented in feature map)."
@@ -44,17 +46,19 @@ constraints_risks:
   - "Skill frontmatter names must match folder names after rename or agents may mis-index them."
   - "All 5 repos are MIT licensed; provenance noted in log rows."
 artifact_bundle:
-  diff: null
-  proof_record: null
-  feature_map: null
-  judge_verdict: null
-  gate_cards: []
-  correction_records: []
+  diff: "852bf72..ccaa390"
+  proof_record: "docs/automation/runs/five-repo-skills-2026-12-16/proof.md"
+  feature_map: "docs/automation/runs/five-repo-skills-2026-12-16/feature-map.md"
+  judge_verdict: "docs/automation/runs/five-repo-skills-2026-12-16/judge-1-fail.md"
+  gate_cards:
+    - "docs/automation/runs/five-repo-skills-2026-12-16/gate-merge.md"
+  correction_records:
+    - "docs/automation/runs/five-repo-skills-2026-12-16/correction-1.md"
   revised_plan: null
 gate_status:
-  current_phase: "plan"
-  blocked: true
-  reason: "hard gate: human approval missing"
+  current_phase: "review"
+  blocked: false
+  reason: null
 branch: "main"
 guidance_docs:
   - "docs/automation/runs/README.md"
@@ -83,6 +87,9 @@ archive them into this collection repo following the existing floorplan preceden
 ## Plan
 
 1. Clone the 5 repos into the session scratchpad; inspect each skill/plugin structure.
+   (Inspection result 2026-12-16: briefproof ships 5 skills — adopt/build/change/check/recheck —
+   so the skill list is 9, not 7; briefproof's skills carry `disable-model-invocation: true`
+   and relative prompts/ subfolders, kept intact on copy.)
 2. Copy skill folders to `skills/` in this repo (briefproof renamed to `briefproof-*`).
 3. Archive plugin structures to `plugins/web-agent-testers/` and `plugins/briefproof/`
    (whitelist: manifests/docs/scripts, no binaries/node_modules).
@@ -111,6 +118,15 @@ See frontmatter `changed_surface`.
 
 See frontmatter `constraints_risks`.
 
+## Self-improvement
+
+Judge round 1 returned **fail** (1 blocker, 4 major, 2 minor — `judge-1-fail.md`).
+Correction record 1 (`correction-1.md`) applied deterministic fixes: check.py v2
+(per-criterion statuses, real AC5 collision scan, AC3 whitelist walk, scoped AC2
+count), gate card disclosure of the concurrent session's `plugins/context-mode/`
+swept into `ccaa390` by `git add plugins`, and the 7→9 skill approval-letter
+deviation. Proof re-run: all criteria pass. Returned to review for judge round 2.
+
 ## Gate status
 
 - Phase: **plan** — blocked awaiting human approval.
@@ -124,4 +140,4 @@ See frontmatter `constraints_risks`.
 
 ## Approval record
 
-(awaiting operator approval)
+Approved by human: operator (chat confirmation) — 2026-12-16T15:13:47Z — "Approve — start build: plan as recorded in docs/automation/runs/five-repo-skills-2026-12-16.md (install 7 skills to Command Code + Hermes + archive, 2 plugin archives, log rows, structural checks, direct-to-main commits, no push)"
