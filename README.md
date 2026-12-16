@@ -2,7 +2,8 @@
 
 Portable artifacts gathered from every AI agent installed on this machine, extracted 2026-11-17.
 
-- **464** log entries · **342** identical duplicates merged into single copies · **22** older differing variants dropped (latest wins) · **1** replaced by a newer variant.
+- **1469** log entries · **341** identical duplicates merged into single copies · **22** older differing variants dropped (latest wins) · **1** replaced by a newer variant.
+- Re-extracted 2026-12-16: **1189** skill folders on disk; new artifacts from `.agents`, `.codex`, `.gemini`, `.hermes`, `.pi`, plus refreshed extension manifests, MCP configs (redacted) and hooks. Vendor/IDE extension trees (`.vscode`, `.antigravity*`, `.lmstudio`, `.paseo`, `.pyenv`) are scanned but their extension payloads are not copied.
 - One copy per artifact, deduped by name + content. Provenance for every copy is in [`extraction-log.tsv`](./extraction-log.tsv).
 - **No secrets**: credentials, tokens, OAuth state, keys and `.env` files were excluded or redacted (`REDACTED`). See [Exclusions](#exclusions).
 
@@ -83,6 +84,9 @@ One folder per skill (folder with `SKILL.md`, or whitelisted docs for BMAD modul
 | `create-verification-skill` | .cursor (plugins/pstack) | — | pstack v0.15.48 |
 | `debugging-and-error-recovery` | .agents (skills), .claude (skills) | — | same content, single copy kept |
 | `deprecation-and-migration` | .agents (skills), .claude (skills) | — | same content, single copy kept |
+| `ctx-doctor` | npm (mksglu/context-mode) | — | context-mode 2.2.21; `ctx_doctor` skill |
+| `ctx-stats` | npm (mksglu/context-mode) | — | context-mode 2.2.21; `ctx_stats` skill |
+| `ctx-upgrade` | npm (mksglu/context-mode) | — | context-mode 2.2.21; `ctx_upgrade` skill |
 | `design` | .agents (skills), .claude (skills), .gemini (skills), .continue (skills), .cursor (skills), .kiro (steering), .windsurf (skills), .opencode (skills), .augment (skills), .codebuddy (skills), .codewhale (skills), .factory (skills), .kilocode (skills), .trae (skills), .roo (skills), .qoder (skills) | — | same content, single copy kept |
 | `design-system` | .agents (skills), .claude (skills), .gemini (skills), .continue (skills), .cursor (skills), .kiro (steering), .windsurf (skills), .opencode (skills), .augment (skills), .codebuddy (skills), .codewhale (skills), .factory (skills), .kilocode (skills), .trae (skills), .roo (skills), .qoder (skills) | — | same content, single copy kept |
 | `develop-web-game` | .codex (skills) | — | same content, single copy kept |
@@ -261,6 +265,10 @@ One folder per skill (folder with `SKILL.md`, or whitelisted docs for BMAD modul
 | Artifact | Source agent(s) | Kept from | Notes |
 |---|---|---|---|
 | `pstack` | .cursor (plugins) | .cursor (plugins) | v0.15.48, MIT — 62 skills hoisted to `skills/`, rest kept under `plugins/pstack/` |
+| `context-mode` | npm / github (mksglu/context-mode) | npm | 2.2.21, ELv2; manifests (.claude/.codex/.zcode), hooks, per-agent dirs kept; 3 skills hoisted to `skills/`; MCP server registered in Command Code + Hermes |
+| `ponytail` | .gemini (plugins) | .gemini (plugins) | plugin manifests kept |
+| `caveman` | .gemini (plugins) | .gemini (plugins) | plugin manifests kept |
+| `blender` | .hermes (plugins) | .hermes (plugins) | Hermes plugin, MCP config under `mcp/hermes-blender.json` |
 
 ### floorplan
 

@@ -6,9 +6,62 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.local/bin/graphify hook-check"
+            "command": "/Users/giangvincent/.local/bin/graphify hook-check"
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook codex"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent codex",
+            "timeout": 5
+          }
+        ],
+        "matcher": "^(Bash|apply_patch|mcp__context_mode__ctx_.*)$"
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent codex",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent codex",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent codex",
+            "timeout": 5
+          }
+        ],
+        "matcher": "^(Bash|apply_patch|mcp__context_mode__ctx_.*)$"
       }
     ]
   }

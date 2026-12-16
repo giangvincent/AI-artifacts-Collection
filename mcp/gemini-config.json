@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "chrome-devtools-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ]
+    },
+    "google-developer-knowledge": {
+      "serverUrl": "https://developerknowledge.googleapis.com/mcp",
+      "authProviderType": "REDACTED"
+    },
+    "laya-control": {
+      "command": "/Users/giangvincent/Documents/personal-temp/laya-mcp-control 2/.venv/bin/laya-control-mcp",
+      "args": []
+    }
+  }
+}

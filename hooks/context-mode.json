@@ -1,0 +1,69 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "context-mode-SessionStart",
+      "trigger": "SessionStart",
+      "action": {
+        "type": "command",
+        "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent kiro"
+      },
+      "timeout": 5,
+      "enabled": true
+    },
+    {
+      "name": "context-mode-UserPromptSubmit",
+      "trigger": "UserPromptSubmit",
+      "action": {
+        "type": "command",
+        "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent kiro"
+      },
+      "timeout": 5,
+      "enabled": true
+    },
+    {
+      "name": "context-mode-PreToolUse-mcp",
+      "trigger": "PreToolUse",
+      "action": {
+        "type": "command",
+        "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent kiro"
+      },
+      "timeout": 5,
+      "enabled": true,
+      "matcher": "@mcp"
+    },
+    {
+      "name": "context-mode-PreToolUse-shell",
+      "trigger": "PreToolUse",
+      "action": {
+        "type": "command",
+        "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent kiro"
+      },
+      "timeout": 5,
+      "enabled": true,
+      "matcher": "shell"
+    },
+    {
+      "name": "context-mode-PostToolUse-mcp",
+      "trigger": "PostToolUse",
+      "action": {
+        "type": "command",
+        "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent kiro"
+      },
+      "timeout": 5,
+      "enabled": true,
+      "matcher": "@mcp"
+    },
+    {
+      "name": "context-mode-PostToolUse-shell",
+      "trigger": "PostToolUse",
+      "action": {
+        "type": "command",
+        "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent kiro"
+      },
+      "timeout": 5,
+      "enabled": true,
+      "matcher": "shell"
+    }
+  ]
+}
