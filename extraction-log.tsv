@@ -462,3 +462,18 @@ docs	WORKFLOWS.md	authored	this repo	maps 280 installed skills onto daily work f
 rules	pstack-models.mdc	authored	this repo	pstack per-role models for Command Code; GOAT models, no effort suffix
 agents	generalPurpose.md	authored	this repo	Command Code shim for pstack's Cursor-style generalPurpose subagent
 agents	poteto-agent.md	adapted	.cursor (plugins/pstack)	pstack delegate agent, ported to Command Code model + effort + path
+skills	ctx-doctor	copied	npm (mksglu/context-mode)	context-mode 2.2.21; ctx_doctor skill (installed for Codex, Pi, Kiro, VS Code, OpenCode, .agents)
+skills	ctx-stats	copied	npm (mksglu/context-mode)	context-mode 2.2.21; ctx_stats skill
+skills	ctx-upgrade	copied	npm (mksglu/context-mode)	context-mode 2.2.21; ctx_upgrade skill
+plugins	context-mode	copied	github (mksglu/context-mode)	plugin 2.2.21, ELv2; manifests (.claude/.codex/.zcode), hooks, per-agent dirs kept; skills hoisted to skills/; MCP server registered in Command Code + Hermes
+skills	humanizer	copied	github (blader/humanizer)	upstream SKILL.md archived in repo; existing ~/.commandcode copy is a fuller variant (504-line SKILL.md + plugin pkg) and was kept, not overwritten; Hermes install fresh
+skills	ego-browser	copied	github (citrolabs/ego-lite)	ego lite browser app is a separate free download (macOS/Windows); skill guides setup; repo targets hermes-agent natively
+skills	openaeo	copied	github (wespreadjam/openaeo)	AEO audit skill; python3 stdlib only; upstream knowledge/ base archived pointer-only
+skills	web-agent-testers	renamed-from-test-site	github (pierridotite/web-agent-testers)	hoisted from plugin skills/test-site; renamed web-agent-testers (generic name, pstack precedent)
+skills	briefproof-adopt	renamed-from-adopt	github (dmitribogatenkov/briefproof)	renamed briefproof-adopt; prompts/ kept intact; disable-model-invocation preserved
+skills	briefproof-build	renamed-from-build	github (dmitribogatenkov/briefproof)	renamed briefproof-build; needs plugin mod (state tool) for ledger/pane
+skills	briefproof-change	renamed-from-change	github (dmitribogatenkov/briefproof)	renamed briefproof-change; needs finished run + plugin mod
+skills	briefproof-check	renamed-from-check	github (dmitribogatenkov/briefproof)	renamed briefproof-check; blind checker, needs clean clone + bash
+skills	briefproof-recheck	renamed-from-recheck	github (dmitribogatenkov/briefproof)	renamed briefproof-recheck; needs plugin mod + finished run
+plugins	web-agent-testers	copied	github (pierridotite/web-agent-testers)	plugin archive: manifests/agents/scripts/skills; wat CLI needs node + playwright browsers
+plugins	briefproof	copied-whitelist	github (dmitribogatenkov/briefproof)	Claude-Code-only mod (hooks/register.tsx) + manifests + types archived; mod not ported to Command Code/Hermes
