@@ -1,6 +1,6 @@
 ---
-version: 7
-updated_at: "2026-12-17T06:10:30Z"
+version: 8
+updated_at: "2026-12-17T06:14:00Z"
 goal: "Upgrade the teach-site skill so every lesson its create-pipeline generates demonstrates the topic with vivid inline SVG illustrations: a concept diagram, a data-style chart, a vocabulary scene and a pronunciation diagram."
 acceptance_criteria:
   - "AC1: prompts/create.md instructs the creating agent to include, in every new lesson, at least one inline SVG figure of each of the four kinds (concept diagram, data-style chart, vocabulary scene, pronunciation diagram), each with role=\"img\", an aria-label and a <title> for accessibility"
@@ -38,13 +38,13 @@ artifact_bundle:
   diff: "eb91806..7615a86"
   proof_record: "docs/automation/runs/teach-site-illustrations-2026-12-17/proof.md"
   feature_map: "docs/automation/runs/teach-site-illustrations-2026-12-17/feature-map.md"
-  judge_verdict: null
+  judge_verdict: "docs/automation/runs/teach-site-illustrations-2026-12-17/judge-1-pass.md"
   gate_cards:
     - "docs/automation/runs/teach-site-illustrations-2026-12-17/gate-merge.md"
   correction_records: []
-  revised_plan: null
+  revised_plan: "docs/automation/runs/teach-site-illustrations-2026-12-17/revised-plan.md"
 gate_status:
-  current_phase: "review"
+  current_phase: "done"
   blocked: false
   reason: null
 branch: "agent-loop/teach-site-illustrations-20261217-1112"
@@ -121,3 +121,22 @@ envelope: /Users/giangvincent/Documents/personal/AI Skills - Extensions - Plugin
 ## Approval record
 
 Approved by human: giangvincent — 2026-12-17T05:58:36Z — "approved: docs/automation/runs/teach-site-illustrations-2026-12-17.md" (operator picked "Approve" for the draft plan, four SVG kinds, skill + hub mirror, fresh agent-loop branch from main)
+
+Approved by human: giangvincent — 2026-12-17T06:10:00Z — "approved: docs/automation/runs/teach-site-illustrations-2026-12-17.md merge gate" (operator picked "Approved"; merge-ready; human merges manually)
+
+## Run closure (ready to merge / PR guidance)
+
+Done at version 8. Prove pass (proof.md, all AC1–AC7), judge pass
+(judge-1-pass.md, zero blockers/majors, two minors), merge gate approved
+(gate-merge.md). No correction records.
+
+**Ready to merge / PR guidance (manual, never executed by the loop):**
+merge `agent-loop/teach-site-illustrations-20261217-1112` → `main`
+(`git checkout main && git merge agent-loop/teach-site-illustrations-20261217-1112`,
+or open a PR from that branch). Commits on the branch: eb91806 (run open),
+7615a86 (the upgrade), 903931a + bcec7a3 + final (run artifacts).
+Rollback after merge: `git revert` the merge commit; mirror the hub again.
+
+Left for human approval (does not block Done): `revised-plan.md` — extends
+test_illustrations.js to catch SVG `<image href>`/CSS `url()` externals and
+clarifies SKILL.md's verification-layout note.
