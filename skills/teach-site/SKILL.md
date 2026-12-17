@@ -69,6 +69,10 @@ then shows no box under it, which is correct.
 - `<html lang>` + `course.json` `lang` drive TTS and speech recognition.
 - Prompt templates use `{PLACEHOLDER}` substitution; the server raises on any
   unknown placeholder instead of silently sending a broken prompt.
+- Illustrations: every lesson carries exactly four `<figure class="illus"
+  data-illus="…">` inline-SVG figures — `concept`, `chart`, `vocab`, `sound` —
+  each with `role="img"`, an `aria-label`, a `<title>`, a `<figcaption>`, and
+  no external/raster imagery (offline-safe, styleable via `site.css`).
 
 ## Setup for a new language
 
@@ -98,9 +102,10 @@ course repo root:
 python3 server.py --check          # structural check: lessons, blocks, templates
 node test_correction_contract.js    # anchor parsing + placement (self-contained, Chinese fixture inline)
 node test_history_render.js         # every korrektur in practice-data still maps to its lesson
+node test_illustrations.js          # four inline-SVG figure kinds, a11y markup, inline-only (self-contained)
 ```
 
-All three exit non-zero on failure. `test_history_render.js` needs the real
+All of these exit non-zero on failure. `test_history_render.js` needs the real
 course repo (lessons/ + practice-data/).
 
 ## Ongoing operation

@@ -132,6 +132,26 @@ li .practice-ta { margin-top: 0.45rem; }
 .correction code { font-size: 0.86em; background: #fff; padding: 0 0.25em; border-radius: 4px; }
 .correction hr { border: none; border-top: 1px solid var(--rule); margin: 0.7rem 0; }
 
+/* ---- Vivid lesson illustrations (figures authored in lessons/) ---- */
+.illus {
+  margin: 1.4rem 0;
+  padding: 1rem 1.2rem 0.8rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.illus svg { display: block; width: 100%; height: auto; }
+.illus figcaption {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  text-align: center;
+}
+@media print {
+  .illus { break-inside: avoid; }
+}
+
 /* ---- Narrow screens: sidebar folds to top ---- */
 @media (max-width: 900px) {
   body { padding-left: 0; padding-top: 0; }
