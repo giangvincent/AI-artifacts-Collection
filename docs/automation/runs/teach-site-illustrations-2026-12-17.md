@@ -1,6 +1,6 @@
 ---
-version: 5
-updated_at: "2026-12-17T05:59:30Z"
+version: 7
+updated_at: "2026-12-17T06:10:30Z"
 goal: "Upgrade the teach-site skill so every lesson its create-pipeline generates demonstrates the topic with vivid inline SVG illustrations: a concept diagram, a data-style chart, a vocabulary scene and a pronunciation diagram."
 acceptance_criteria:
   - "AC1: prompts/create.md instructs the creating agent to include, in every new lesson, at least one inline SVG figure of each of the four kinds (concept diagram, data-style chart, vocabulary scene, pronunciation diagram), each with role=\"img\", an aria-label and a <title> for accessibility"
@@ -35,15 +35,16 @@ constraints_risks:
   - "SVG authoring quality varies by model; mitigated with four concrete skeleton patterns plus mandatory accessibility markup"
   - "Hub mirror is not git-tracked; divergence risk is handled by the AC7 diff check after every change"
 artifact_bundle:
-  diff: null
-  proof_record: null
-  feature_map: null
+  diff: "eb91806..7615a86"
+  proof_record: "docs/automation/runs/teach-site-illustrations-2026-12-17/proof.md"
+  feature_map: "docs/automation/runs/teach-site-illustrations-2026-12-17/feature-map.md"
   judge_verdict: null
-  gate_cards: []
+  gate_cards:
+    - "docs/automation/runs/teach-site-illustrations-2026-12-17/gate-merge.md"
   correction_records: []
   revised_plan: null
 gate_status:
-  current_phase: "build"
+  current_phase: "review"
   blocked: false
   reason: null
 branch: "agent-loop/teach-site-illustrations-20261217-1112"

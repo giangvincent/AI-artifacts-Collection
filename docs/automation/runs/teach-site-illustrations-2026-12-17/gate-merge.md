@@ -11,4 +11,6 @@
 - **Rollback/undo:** `git revert` of the merge commit (record the revert SHA in
   this card post-merge). Hub mirror: re-copy the four files from the reverted
   state (the mirror has no git history).
-- **Approval state:** pending
+- **Approval state:** approved — human operator, 2026-12-17 ~06:10 UTC
+  (operator picked "Approved": merge-ready; the operator merges manually; the
+  loop never executes the merge).
