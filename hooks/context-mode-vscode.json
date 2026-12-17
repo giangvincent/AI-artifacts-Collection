@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent vscode",
+        "powershell": "& \"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent vscode",
+        "timeout": 5
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "type": "command",
+        "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent vscode",
+        "powershell": "& \"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent vscode",
+        "timeout": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent vscode",
+        "powershell": "& \"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent vscode",
+        "timeout": 5
+      }
+    ],
+    "PostToolUse": [
+      {
+        "type": "command",
+        "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent vscode",
+        "powershell": "& \"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent vscode",
+        "timeout": 5
+      }
+    ],
+    "PreCompact": [
+      {
+        "type": "command",
+        "command": "\"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent vscode",
+        "powershell": "& \"/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/node\" \"/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode/hook.mjs\" --agent vscode",
+        "timeout": 5
+      }
+    ]
+  }
+}

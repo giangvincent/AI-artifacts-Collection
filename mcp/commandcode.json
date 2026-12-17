@@ -2,7 +2,7 @@
   "mcpServers": {
     "headroom": {
       "transport": "stdio",
-      "command": "~/.local/bin/headroom",
+      "command": "/Users/giangvincent/.local/bin/headroom",
       "args": [
         "mcp",
         "serve"
@@ -30,12 +30,20 @@
         "AGENTMEMORY_SECRET": "REDACTED"
       }
     },
-    "private-app": {
+    "satomoext": {
       "transport": "stdio",
       "enabled": true,
       "command": "node",
       "args": [
-        "~/Documents/private-app-app/dist/mcp/bridge.js"
+        "/Users/giangvincent/Documents/satomoext-app/dist/mcp/bridge.js"
+      ]
+    },
+    "context-mode": {
+      "transport": "stdio",
+      "enabled": true,
+      "command": "/Users/giangvincent/.nvm/versions/node/v24.18.0/bin/context-mode",
+      "args": [
+        "server"
       ]
     }
   }
