@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson N · {{TITLE}} — {{COURSE_TITLE}}</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<article class="lesson">
+  <header class="masthead">
+    <p class="kicker">{{COURSE_TITLE}} · Lesson N of {{TOTAL}}</p>
+    <h1>{{LESSON_H1}}</h1>
+    <p class="lede">{{ONE_OR_TWO_SENTENCE_SUMMARY_OF_THE_LESSON}}</p>
+    <ul class="meta-pills">
+      <li>~{{MIN}} min</li>
+      <li>Topic: {{TOPIC}}</li>
+      <li>Source: {{VIDEO_SHORT_NAME}}</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>1. {{SECTION_TITLE}}</h2>
+    <p>{{TEACHING_PROSE_IN_VIDEO_ORDER}}</p>
+    <!-- concept figure: boxes and arrows showing the section's structure -->
+    <figure class="illus" data-illus="concept">
+      <svg role="img" aria-label="{{CONCEPT_LABEL}}" viewBox="0 0 520 240">
+        <title>{{CONCEPT_LABEL}}</title>
+        <rect x="36" y="24" width="210" height="46" rx="9" fill="var(--accent)"/>
+        <text x="56" y="53" fill="#fff" font-size="15">{{BOX_A}}</text>
+        <rect x="274" y="24" width="210" height="46" rx="9" fill="var(--gold)"/>
+        <text x="294" y="53" fill="#0b1220" font-size="15">{{BOX_B}}</text>
+        <path d="M246 47h18" stroke="var(--ink)" stroke-width="2"/>
+        <polygon points="274,47 264,42 264,52" fill="var(--ink)"/>
+        <rect x="36" y="122" width="448" height="46" rx="9" fill="var(--accent-soft)"/>
+        <text x="56" y="151" fill="var(--ink)" font-size="15">{{BOX_C}}</text>
+      </svg>
+      <figcaption>{{ONE_SENTENCE_WHAT_THE_FIGURE_DEMONSTRATES}}</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. {{SECTION_TITLE}}</h2>
+    <p>{{TEACHING_PROSE}}</p>
+    <!-- chart figure: real numbers from the transcript, never decorative -->
+    <figure class="illus" data-illus="chart">
+      <svg role="img" aria-label="{{CHART_LABEL}}" viewBox="0 0 520 240">
+        <title>{{CHART_LABEL}}</title>
+        <text x="20" y="24" fill="var(--muted)" font-size="12">{{CHART_SUBTITLE}}</text>
+        <g font-size="13" fill="var(--ink)">
+          <text x="20" y="66">{{ROW_1}}</text>
+          <rect x="150" y="50" width="{{W1}}" height="20" rx="4" fill="var(--accent)"/>
+          <text x="20" y="106">{{ROW_2}}</text>
+          <rect x="150" y="90" width="{{W2}}" height="20" rx="4" fill="var(--gold)"/>
+        </g>
+      </svg>
+      <figcaption>{{WHAT_THE_NUMBERS_SHOW}}</figcaption>
+    </figure>
+    <!-- pre.diagram for flows / endpoint lists / pseudo-SQL -->
+    <pre class="diagram">{{FLOW_OR_QUERY_TEXT}}</pre>
+  </section>
+
+  <section>
+    <h2>3. Key vocabulary</h2>
+    <ul>
+      <li><strong>{{TERM}}</strong> — {{DEFINITION}}.</li>
+      <li><strong>{{TERM}}</strong> — {{DEFINITION}}.</li>
+    </ul>
+    <!-- vocab figure: labeled tiles/scene whose labels are the key words -->
+    <figure class="illus" data-illus="vocab">
+      <svg role="img" aria-label="{{VOCAB_LABEL}}" viewBox="0 0 520 240">
+        <title>{{VOCAB_LABEL}}</title>
+        <g font-size="12" fill="var(--ink)">
+          <rect x="20" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="46" font-weight="bold">{{TERM_1}}</text>
+          <text x="34" y="66" fill="var(--muted)">{{GLOSS_1}}</text>
+          <rect x="270" y="24" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="46" font-weight="bold">{{TERM_2}}</text>
+          <text x="284" y="66" fill="var(--muted)">{{GLOSS_2}}</text>
+          <rect x="20" y="100" width="230" height="56" rx="8" fill="var(--gold-soft)" stroke="var(--gold)"/>
+          <text x="34" y="122" font-weight="bold">{{TERM_3}}</text>
+          <text x="34" y="142" fill="var(--muted)">{{GLOSS_3}}</text>
+          <rect x="270" y="100" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="122" font-weight="bold">{{TERM_4}}</text>
+          <text x="284" y="142" fill="var(--muted)">{{GLOSS_4}}</text>
+          <rect x="20" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="34" y="198" font-weight="bold">{{TERM_5}}</text>
+          <text x="34" y="218" fill="var(--muted)">{{GLOSS_5}}</text>
+          <rect x="270" y="176" width="230" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+          <text x="284" y="198" font-weight="bold">{{TERM_6}}</text>
+          <text x="284" y="218" fill="var(--muted)">{{GLOSS_6}}</text>
+        </g>
+      </svg>
+      <figcaption>{{THE_VOCABULARY_THIS_LESSON_TEACHES}}</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>4. {{SAY_IT_ALOUD_SECTION}}</h2>
+    <p>{{HOW_A_STRONG_CANDIDATE_OR_LEARNER_VOICES_THIS_LESSONS_SKILL}}</p>
+    <!-- sound figure: a quoted sentence to practice saying + delivery hints -->
+    <figure class="illus" data-illus="sound">
+      <svg role="img" aria-label="{{SOUND_LABEL}}" viewBox="0 0 520 240">
+        <title>{{SOUND_LABEL}}</title>
+        <rect x="20" y="40" width="480" height="58" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="36" y="64" fill="var(--ink)" font-size="13">{{QUOTED_SENTENCE_LINE_1}}</text>
+        <text x="36" y="84" fill="var(--ink)" font-size="13">{{QUOTED_SENTENCE_LINE_2}}</text>
+        <path d="M80 128 q46 -22 92 0 t92 0 t92 0 t92 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <text x="80" y="168" fill="var(--muted)" font-size="12">{{DELIVERY_HINT_1}}</text>
+        <text x="80" y="190" fill="var(--muted)" font-size="12">{{DELIVERY_HINT_2}}</text>
+      </svg>
+      <figcaption>{{WHAT_VOICING_THIS_BUILDS}}</figcaption>
+    </figure>
+  </section>
+
+  <section class="practice">
+    <h2>Practice — check your understanding</h2>
+    <p class="practice-hint">Answer every question and the writing task; the check button appears once all boxes are filled.</p>
+
+    <div class="q">
+      <p><strong>1.</strong> {{QUESTION}}</p>
+      <textarea class="practice-ta" data-practice="q" data-n="1" rows="3"></textarea>
+    </div>
+    <!-- repeat for 2..N (5-6 questions typical); numbers must be 1..N with no gaps -->
+
+    <div class="writing">
+      <h3>Writing task</h3>
+      <p>{{TASK_BRIEF}}</p>
+      <ul class="checklist">
+        <li>{{CRITERION}}</li>
+        <li>{{CRITERION}}</li>
+      </ul>
+      <textarea class="practice-ta" data-practice="w" rows="8"></textarea>
+    </div>
+
+    <div id="correction-extra"></div>
+
+    <div id="practice-actions" class="no-print">
+      <button id="btn-check" class="action-btn" type="button" hidden>✓ Check answers</button>
+      <button id="btn-create" class="action-btn action-btn--gold" type="button" hidden>Auto-create next lesson</button>
+      <span id="practice-status" role="status"></span>
+    </div>
+  </section>
+
+  <footer class="lesson-footer">
+    Based on the YouTube video <em>“{{VIDEO_TITLE}}”</em>
+    (<a href="{{WATCH_URL}}" target="_blank" rel="noopener">watch here</a>).
+    Educational summary for local study; not affiliated with the video author.
+  </footer>
+</article>
+<script src="../assets/site.js"></script>
+</body>
+</html>

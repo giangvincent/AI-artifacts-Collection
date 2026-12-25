@@ -115,6 +115,11 @@ equal length.
 - Lessons served only through the server (nav injection + `/` redirect).
 - Prompt templates use `{PLACEHOLDER}` substitution; the server raises on any
   unknown placeholder instead of silently sending a broken prompt.
+- Illustrations: every lesson carries exactly four `<figure class="illus"
+  data-illus="…">` inline-SVG figures — `box`, `flow`, `data`, `tech` — placed
+  in the section they demonstrate; each has `role="img"`, an `aria-label`, a
+  `<title>`, a `<figcaption>`, and no external/raster imagery (offline-safe,
+  styleable via `site.css`).
 - `course.json` holds the stack; lessons never teach stack pieces outside
   their node's Tech note.
 
@@ -133,18 +138,22 @@ equal length.
 
 ## Verification
 
-Run after any change to server.py, site.js, a prompt template, or a
-correction file:
+Run after any change to server.py, site.js, site.css, a prompt template, a
+correction file, or lesson illustration markup. Copy `templates/tests/*.js`
+into the course repo root first:
 
 ```
 python3 server.py --check          # structural: lessons, blocks, templates, arch table
+node test_illustrations.js         # four inline-SVG figure kinds, a11y markup, inline-only
 node test_correction_contract.js   # anchor parsing + placement (arch fixture)
 node test_history_render.js        # every correction in practice-data maps to its lesson
 node test_arch_order.js            # lessons follow the ARCHITECTURE.md table order
 ```
 
-All exit non-zero on failure. `test_history_render.js` needs the real course
-repo (lessons/ + practice-data/).
+All exit non-zero on failure. `test_illustrations.js` is self-contained and
+runs from `templates/tests/`; the other Node tests run from the course repo
+root (`assets/`, `lessons/`, `practice-data/`, and `ARCHITECTURE.md` as
+applicable).
 
 ## Ongoing operation
 

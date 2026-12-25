@@ -2,8 +2,8 @@
 
 Portable artifacts gathered from every AI agent installed on this machine, extracted 2026-11-17.
 
-- **1469** log entries · **341** identical duplicates merged into single copies · **22** older differing variants dropped (latest wins) · **1** replaced by a newer variant.
-- Re-extracted 2026-12-16: **1189** skill folders on disk; new artifacts from `.agents`, `.codex`, `.gemini`, `.hermes`, `.pi`, plus refreshed extension manifests, MCP configs (redacted) and hooks. Vendor/IDE extension trees (`.vscode`, `.antigravity*`, `.lmstudio`, `.paseo`, `.pyenv`) are scanned but their extension payloads are not copied.
+- **1473** log entries · **341** identical duplicates merged into single copies · **22** older differing variants dropped (latest wins) · **1** replaced by a newer variant.
+- Re-extracted 2026-12-16: **1192** skill folders on disk (including `youtube-lessons`, `autoharness-learn`, `unslop-text`); new artifacts from `.agents`, `.codex`, `.gemini`, `.hermes`, `.pi`, plus refreshed extension manifests, MCP configs (redacted) and hooks. Vendor/IDE extension trees (`.vscode`, `.antigravity*`, `.lmstudio`, `.paseo`, `.pyenv`) are scanned but their extension payloads are not copied.
 - One copy per artifact, deduped by name + content. Provenance for every copy is in [`extraction-log.tsv`](./extraction-log.tsv).
 - **No secrets**: credentials, tokens, OAuth state, keys and `.env` files were excluded or redacted (`REDACTED`). See [Exclusions](#exclusions).
 
@@ -44,6 +44,7 @@ One folder per skill (folder with `SKILL.md`, or whitelisted docs for BMAD modul
 | `architect` | .cursor (plugins/pstack) | — | pstack v0.15.48 |
 | `arena` | .cursor (plugins/pstack) | — | pstack v0.15.48 |
 | `ask-matt` | .agents (skills), .claude (skills), .commandcode (skills) | — | same content, single copy kept |
+| `autoharness-learn` | github (tigerless-labs/autoharness) | — | hoisted from plugin `skills/learn`; renamed to avoid colliding with existing `learn` skill; adapted for Command Code |
 | `automate` | .cursor (skills-cursor) | — | same content, single copy kept |
 | `automate-me` | .cursor (plugins/pstack) | — | pstack v0.15.48 |
 | `babysit` | .cursor (skills-cursor) | — | same content, single copy kept |
@@ -242,6 +243,7 @@ One folder per skill (folder with `SKILL.md`, or whitelisted docs for BMAD modul
 | `ui-styling` | .agents (skills), .claude (skills), .gemini (skills), .continue (skills), .cursor (skills), .kiro (steering), .windsurf (skills), .opencode (skills), .augment (skills), .codebuddy (skills), .codewhale (skills), .factory (skills), .kilocode (skills), .trae (skills), .roo (skills), .qoder (skills) | — | same content, single copy kept |
 | `ui-ux-pro-max` | .claude (skills), .commandcode (skills), .gemini (skills), .continue (skills), .cursor (skills), .kiro (steering), .windsurf (skills), .opencode (skills), .augment (skills), .codebuddy (skills), .codewhale (skills), .factory (skills), .kilocode (skills), .trae (skills), .roo (skills), .qoder (skills) | — | existing copy newer; this variant not kept; 15 differing older variant(s) dropped: .claude (skills), .gemini (skills), .continue (skills), .cursor (skills), .kiro (steering), .windsurf (skills), .opencode (skills), .augment (skills), .codebuddy (skills), .codewhale (skills), .factory (skills), .kilocode (skills), .trae (skills), .roo (skills), .qoder (skills) |
 | `unslop` | .cursor (plugins/pstack) | — | pstack v0.15.48 |
+| `unslop-text` | .agents (skills) | — | imported from `~/.agents/skills/unslop-text` (dereferenced from `100x-engineer-skill`) |
 | `update-cli-config` | .cursor (skills-cursor) | — | same content, single copy kept |
 | `update-cursor-settings` | .cursor (skills-cursor) | — | same content, single copy kept |
 | `using-agent-skills` | .agents (skills), .claude (skills) | — | same content, single copy kept |
@@ -258,6 +260,7 @@ One folder per skill (folder with `SKILL.md`, or whitelisted docs for BMAD modul
 | `writing-for-agents` | .agents (skills), .commandcode (skills) | — | same content, single copy kept |
 | `writing-fragments` | .agents (skills), .commandcode (skills) | — | same content, single copy kept |
 | `writing-shape` | .agents (skills), .commandcode (skills) | — | same content, single copy kept |
+| `youtube-lessons` | .commandcode (skills) | — | same content, single copy kept |
 
 
 ## Plugins
@@ -269,6 +272,36 @@ One folder per skill (folder with `SKILL.md`, or whitelisted docs for BMAD modul
 | `ponytail` | .gemini (plugins) | .gemini (plugins) | plugin manifests kept |
 | `caveman` | .gemini (plugins) | .gemini (plugins) | plugin manifests kept |
 | `blender` | .hermes (plugins) | .hermes (plugins) | Hermes plugin, MCP config under `mcp/hermes-blender.json` |
+| `autoharness` | github (tigerless-labs/autoharness) | github | v0.6.0, MIT — ported to Command Code Agent Plugins 1.0.0 (`plugin.json`, `mcp.json`, hooks, agents, adapted Python runtime); skill hoisted to `skills/autoharness-learn/` |
+
+### autoharness
+
+Self-learning skill-layer plugin by Tigerless Labs (MIT, zero third-party Python 3.11+ dependencies):
+watches real sessions via hooks, distills reusable lessons into plain Agent Skills, consolidates
+near-duplicates via a curator pass, tracks adherence in use, and archives unused agent-authored
+skills without touching hand-written or installed skills.
+
+Layout follows this repo's flat convention:
+
+- `skills/autoharness-learn/` — the distilled-lessons skill (renamed from `learn` to avoid
+  colliding with the existing `skills/learn/` from gstack).
+- `plugins/autoharness/` — the plugin's own files: Agent Plugins 1.0.0 `plugin.json` & `mcp.json`
+  (`stage-skill` stdio MCP server), `.claude-plugin/` upstream manifests, `hooks/` (`hooks.json`
+  + `hooks.commandcode.json`), `agents/` (`reflector`/`curator` + Command Code `autoharness-*`
+  variants), `src/autoharness/` (stdlib-only Python runtime adapted for Command Code), `tests/`,
+  `docs/`, `tools/`, `LICENSE`.
+
+Install into Command Code:
+
+```bash
+cmd plugins add ./plugins/autoharness
+```
+
+Then merge `hooks/hooks.commandcode.json` into `~/.commandcode/settings.json` and copy
+`agents/autoharness-{reflector,curator}.md` into `~/.commandcode/agents/`. Note: Command Code's
+hook engine supports `SessionStart`, `PreToolUse`, `PostToolUse`, and `Stop` (no `SessionEnd`), so
+background reflection triggers mid-session on `Stop` (every `AUTOHARNESS_REFLECT_EVERY_N` tool calls,
+default 50) and `/autoharness-learn` or `/skill:learn` distills on demand.
 
 ### floorplan
 
@@ -408,8 +441,8 @@ Lockfiles and agent store metadata.
 
 | Agent | Portable artifacts |
 |---|---|
-| `.agents` | 86 shared skills (the cross-agent skills hub), skill lockfile |
-| `.commandcode — Command Code` | 22 skills, 4 mods, MCP (4+1 servers), AGENTS.md, `pstack` + `floorplan` plugins |
+| `.agents` | 87 shared skills (the cross-agent skills hub, incl. `unslop-text`), skill lockfile |
+| `.commandcode — Command Code` | 23 skills, 4 mods, MCP (6 user + 1 plugin server), AGENTS.md, `pstack` + `floorplan` + `autoharness` plugins |
 | `.codex — Codex` | 6 skills, 6 plugin groups (19 plugins), rules, hooks, 1 automation, MCP (9 servers), AGENTS.md |
 | `.claude — Claude Code` | 14 skills, CLAUDE.md, RTK.md (MCP config empty) |
 | `.gemini — Gemini CLI` | 9 skills, hooks, MCP (2 servers), GEMINI.md |
