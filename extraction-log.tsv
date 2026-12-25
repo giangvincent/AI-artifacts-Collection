@@ -203,6 +203,7 @@ skills	writing-beats	duplicate-identical	.commandcode (skills)	same content, sin
 skills	writing-for-agents	duplicate-identical	.commandcode (skills)	same content, single copy kept
 skills	writing-fragments	duplicate-identical	.commandcode (skills)	same content, single copy kept
 skills	writing-shape	duplicate-identical	.commandcode (skills)	same content, single copy kept
+skills	youtube-lessons	copied	.commandcode (skills)	
 skills	banner-design	duplicate-identical	.gemini (skills)	same content, single copy kept
 skills	brand	duplicate-identical	.gemini (skills)	same content, single copy kept
 skills	design-system	duplicate-identical	.gemini (skills)	same content, single copy kept
@@ -1467,3 +1468,6 @@ hooks	codex-hooks.json	copied	codex-hooks	hook config/script
 hooks	context-mode-vscode.json	copied	context-mode-vscode	hook config/script
 hooks	context-mode.json	copied	context-mode	hook config/script
 hooks	rtk-hook-gemini.sh	copied	rtk-hook-gemini	hook config/script
+skills	autoharness-learn	renamed-from-learn	github (tigerless-labs/autoharness)	hoisted from plugin skills/learn; renamed autoharness-learn to avoid colliding with existing learn skill; adapted for Command Code
+plugins	autoharness	copied	github (tigerless-labs/autoharness)	plugin v0.6.0, MIT; ported to Command Code Agent Plugins 1.0.0 (plugin.json + mcp.json + adapted Python runtime + hooks/agents); skill hoisted to skills/autoharness-learn/
+skills	unslop-text	copied	.agents (skills)	imported from ~/.agents/skills/unslop-text (dereferenced from 100x-engineer-skill)
