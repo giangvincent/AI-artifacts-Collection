@@ -6,6 +6,7 @@ Portable artifacts gathered from every AI agent installed on this machine, extra
 - Re-extracted 2026-12-16: **1192** skill folders on disk (including `youtube-lessons`, `autoharness-learn`, `unslop-text`); new artifacts from `.agents`, `.codex`, `.gemini`, `.hermes`, `.pi`, plus refreshed extension manifests, MCP configs (redacted) and hooks. Vendor/IDE extension trees (`.vscode`, `.antigravity*`, `.lmstudio`, `.paseo`, `.pyenv`) are scanned but their extension payloads are not copied.
 - One copy per artifact, deduped by name + content. Provenance for every copy is in [`extraction-log.tsv`](./extraction-log.tsv).
 - **No secrets**: credentials, tokens, OAuth state, keys and `.env` files were excluded or redacted (`REDACTED`). See [Exclusions](#exclusions).
+- **How to use this repo**: start with [`docs/USAGE.md`](./docs/USAGE.md) — repository map, installation commands for Command Code and other agents, how to choose skills, bundled plugin guides, and how to import new artifacts.
 
 ## Skills
 
