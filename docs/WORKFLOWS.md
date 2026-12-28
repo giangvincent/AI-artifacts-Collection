@@ -1,6 +1,6 @@
 # Daily Workflows: Which Skills to Combine
 
-A map of the 280 installed skills onto the work you actually do. The problem with a
+A map of the installed skills onto the work you actually do. The problem with a
 large collection is not a lack of capability — it is that every skill advertises itself,
 so nothing signals "use this one". This document is the signal.
 

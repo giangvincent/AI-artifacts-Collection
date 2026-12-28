@@ -1,0 +1,8 @@
+{
+  "run_id": "d9c47d6c-aa1a-456a-bad2-9f0aabe79ab9-60-6fb70f513645461b83cacf285d718f66",
+  "spawn_error": {
+    "argv0": "/Users/giangvincent/.nvm/versions/node/v22.22.2/bin/cmd",
+    "returncode": 10,
+    "stderr_tail": "Error: Insufficient credits for Command Code.\nBuy extra usage (pay-as-you-go at API cost, zero markup) or upgrade: https://commandcode.ai/billing"
+  }
+}
