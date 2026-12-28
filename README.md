@@ -2,8 +2,9 @@
 
 Portable artifacts gathered from every AI agent installed on this machine, extracted 2026-11-17.
 
-- **1473** log entries · **341** identical duplicates merged into single copies · **22** older differing variants dropped (latest wins) · **1** replaced by a newer variant.
+- **1793** log entries · **341** identical duplicates merged into single copies · **22** older differing variants dropped (latest wins) · **1** replaced by a newer variant.
 - Re-extracted 2026-12-16: **1192** skill folders on disk (including `youtube-lessons`, `autoharness-learn`, `unslop-text`); new artifacts from `.agents`, `.codex`, `.gemini`, `.hermes`, `.pi`, plus refreshed extension manifests, MCP configs (redacted) and hooks. Vendor/IDE extension trees (`.vscode`, `.antigravity*`, `.lmstudio`, `.paseo`, `.pyenv`) are scanned but their extension payloads are not copied.
+- Imported 2026-12-26: **320** new skills from [affaan-m/ecc](https://github.com/affaan-m/ecc) (`88e768f`, v1.9.0) into `skills/` and the extraction log (9 name collisions kept as existing project versions). Total skill folders on disk: **1512**.
 - One copy per artifact, deduped by name + content. Provenance for every copy is in [`extraction-log.tsv`](./extraction-log.tsv).
 - **No secrets**: credentials, tokens, OAuth state, keys and `.env` files were excluded or redacted (`REDACTED`). See [Exclusions](#exclusions).
 - **How to use this repo**: start with [`docs/USAGE.md`](./docs/USAGE.md) — repository map, installation commands for Command Code and other agents, how to choose skills, bundled plugin guides, and how to import new artifacts.
