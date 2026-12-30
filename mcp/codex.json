@@ -83,6 +83,14 @@
       "args": [
         "~/Documents/private-app-app/dist/mcp/bridge.js"
       ]
+    },
+    "nanolize": {
+      "command": "nanolize",
+      "args": [
+        "plugin-serve",
+        "--expected-version",
+        "1.2"
+      ]
     }
   }
 }

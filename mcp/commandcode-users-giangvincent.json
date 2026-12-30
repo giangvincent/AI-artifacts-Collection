@@ -11,6 +11,16 @@
       "env": {
         "AGENTMEMORY_URL": "http://localhost:3111"
       }
+    },
+    "nanolize": {
+      "transport": "stdio",
+      "command": "nanolize",
+      "args": [
+        "plugin-serve",
+        "--expected-version",
+        "1.2"
+      ],
+      "enabled": true
     }
   }
 }

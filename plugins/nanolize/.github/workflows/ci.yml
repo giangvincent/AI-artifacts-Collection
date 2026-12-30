@@ -1,0 +1,99 @@
+name: Check nanolize
+
+on:
+  # Branches are checked through their pull request; a push re-runs only main.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same pull request or branch cancels the run it replaces.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.python }}${{ matrix.shard != 'whole' && format(', {0}', matrix.shard) || '' }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+        # Pull requests and pushes to main run the unit tests across six shards, using one worker
+        # process per runner CPU (--jobs auto; a single whole run on Python 3.13 hits GitHub's 6h
+        # timeout); a manual run still runs them whole in one process.
+        shard: ${{ fromJSON(github.event_name != 'workflow_dispatch' && '["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]' || '["whole"]') }}
+    env:
+      # What does not depend on the shard runs once for each Python.
+      ONCE: ${{ matrix.shard == 'whole' || startsWith(matrix.shard, '1/') }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install nanolize
+        run: python -m pip install -e .
+      # The tests of the verifier's own pytest cases run the real pytest, alone and distributed. The tests of
+      # product mode render the sample film with ffmpeg and trace a render with strace: without the two programs
+      # they skip themselves, and a pull request would pass with none of them run.
+      - name: Install what those tests run
+        run: |
+          python -m pip install pytest pytest-xdist
+          product_tools_ready() {
+            python -c 'import sys; sys.path.insert(0, "tests"); import product_sample; from nanolize import product_trace; err = product_sample.missing(); ok, why = product_trace.usable(); sys.exit(0 if ok and err is None else (err or why or "product tools unavailable"))'
+          }
+          if ! product_tools_ready 2>/dev/null; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg strace
+            product_tools_ready
+          fi
+      - name: Test core and agent boundaries
+        if: matrix.shard == 'whole'
+        run: python -m unittest discover -s tests -v
+      # The same loading and the same program for this shard's test classes across the runner's CPUs;
+      # up to five tests that failed are run once more alone, and pass only as flaky tests named in the job's summary.
+      - name: Test this shard of core and agent boundaries
+        if: matrix.shard != 'whole'
+        run: python scripts/ci_tests.py --shard ${{ matrix.shard }} --jobs auto
+      - name: Verify the synthetic example
+        if: env.ONCE == 'true'
+        run: python docs/examples/run_demo.py
+      - name: Verify capability pruning and retained regression detection
+        if: env.ONCE == 'true'
+        run: python docs/examples/run_capability_demo.py
+      - name: Test offline tree planning
+        if: env.ONCE == 'true'
+        run: node --test tests/*.test.cjs tests/*.test.mjs
+      - name: Check shared workflow documentation
+        if: env.ONCE == 'true'
+        run: python scripts/sync_workflow_docs.py --check
+      - name: Check that what each agent reads is the reviewed text
+        if: env.ONCE == 'true'
+        run: python scripts/sync_prompt_docs.py --check
+      - name: Check Python compilation
+        if: env.ONCE == 'true'
+        run: python -m compileall -q nanolize tests docs/examples
+  distribution:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Build once and accept the installed wheel and standalone plugin
+        run: python scripts/build_distribution.py --output-dir dist/release
+      - name: Upload the exact accepted artifacts and hash receipt
+        uses: actions/upload-artifact@v7
+        with:
+          name: accepted-nanolize-distribution
+          path: dist/release/
+          if-no-files-found: error
+          retention-days: 30

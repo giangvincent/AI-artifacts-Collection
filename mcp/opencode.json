@@ -18,5 +18,15 @@
   },
   "plugin": [
     "/Users/giangvincent/.nvm/versions/node/v24.18.0/lib/node_modules/context-mode"
-  ]
+  ],
+  "mcpServers": {
+    "nanolize": {
+      "command": "nanolize",
+      "args": [
+        "plugin-serve",
+        "--expected-version",
+        "1.2"
+      ]
+    }
+  }
 }

@@ -1,0 +1,19 @@
+{
+  "name": "nanolize",
+  "version": "1.2",
+  "private": true,
+  "description": "Evidence-backed code simplification tools and Pi extension for nanolize",
+  "keywords": [
+    "pi-package",
+    "nanolize",
+    "skills"
+  ],
+  "pi": {
+    "skills": [
+      "./nanolize/skills"
+    ],
+    "extensions": [
+      "./.pi/extensions/nanolize.ts"
+    ]
+  }
+}

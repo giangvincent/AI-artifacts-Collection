@@ -19,6 +19,14 @@
         "AGENTMEMORY_SECRET": "REDACTED",
         "AGENTMEMORY_TOOLS": "${AGENTMEMORY_TOOLS:-all}"
       }
+    },
+    "nanolize": {
+      "command": "nanolize",
+      "args": [
+        "plugin-serve",
+        "--expected-version",
+        "1.2"
+      ]
     }
   }
 }
